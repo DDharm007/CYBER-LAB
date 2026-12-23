@@ -4,9 +4,9 @@
 |---|---|---|---|---|
 | 01 | M01 | `chore: initialize cyber lab monorepo architecture` | DONE | `7e29bda` |
 | 02 | M01 | `chore: configure frontend backend and rust workspaces` | DONE | `3e35bfe` |
-| 03 | M01 | `chore: add docker development environment and engineering standards` | IN_PROGRESS | — |
-| 04 | M02 | `feat(ui): implement cyber lab design system and components` | PENDING | — |
-| 05 | M02 | `feat(ui): build responsive application shell and navigation` | PENDING | — |
+| 03 | M01 | `chore: add docker development environment and engineering standards` | DONE | `610306a` |
+| 04 | M02 | `feat(ui): implement cyber lab design system and components` | DONE | `45c4ba9` |
+| 05 | M02 | `feat(ui): build responsive application shell and navigation` | IN_PROGRESS | — |
 | 06 | M03 | `feat(auth): implement authentication and protected routes` | PENDING | — |
 | 07 | M03 | `feat(auth): add roles permissions sessions and audit logging` | PENDING | — |
 | 08 | M04 | `feat(db): configure postgres sqlalchemy and alembic` | PENDING | — |
