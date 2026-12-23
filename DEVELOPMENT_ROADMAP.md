@@ -13,7 +13,7 @@
 | 09 | Log Analyzer (Tool 04) | 20–21 | DONE | Streaming upload/parse, format detection, failed login detection, IP extraction, timeline, export, tests | 4-format streaming parser + unquote probe detection + 413 limit + Recharts timeline UI; commits 20–21 |
 | 10 | File Integrity Monitor (Tool 05) | 22–23 | DONE | Streaming SHA-256 hashing, baseline CRUD, drift detection (new/modified/deleted), worker integration, tests | Rust `integrity.rs` + Python fallback + SIEM drift alert + UI workspace; commits 22–23 |
 | 11 | Mini SIEM (Tool 06) | 24–26 | DONE | Event ingestion API, normalized schema, correlation/detection rules, alert management, tests | Single/batch ingestion + 5 correlation rules (SIEM-001..005) + alert triage UI; commits 24–26 |
-| 12 | Brute-Force Detector (Tool 07) | 27–28 | PENDING | Failed-login aggregation, sliding windows, thresholds, false-positive marking, alert integration, tests | — |
+| 12 | Brute-Force Detector (Tool 07) | 27–28 | DONE | Failed-login aggregation, sliding windows, thresholds, false-positive marking, alert integration, tests | Brute-force/spray/distributed sliding-window engine + allowlist + false-positive UI; commits 27–28 |
 | 13 | Vulnerability Assessment (Tool 08) | 29–31 | PENDING | Asset inventory, version/CVE matching (NVD integration + local DB), CVSS severity, remediation reports, tests | — |
 | 14 | Advanced Port Scanner (Tool 09) | 32–33 | PENDING | Configurable bounded concurrency, timeouts, cancellation, progress, detailed port results, exports, tests | — |
 | 15 | Incident Response (Tool 10) | 34–36 | PENDING | Incident lifecycle, evidence attachments, timeline, containment/remediation checklists, report generation, tests | — |

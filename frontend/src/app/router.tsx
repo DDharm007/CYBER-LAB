@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder';
+import { BruteForcePage } from '@/features/brute-force/BruteForcePage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { FileIntegrityPage } from '@/features/file-integrity/FileIntegrityPage';
 import { LogAnalyzerPage } from '@/features/log-analyzer/LogAnalyzerPage';
@@ -44,6 +45,8 @@ export const router = createBrowserRouter([
             <FileIntegrityPage />
           ) : tool.id === 'mini-siem' ? (
             <SiemPage />
+          ) : tool.id === 'brute-force' ? (
+            <BruteForcePage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),
