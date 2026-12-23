@@ -1,0 +1,134 @@
+# Hardened production container-native deployment for CYBER//LAB.
+# Requires all secrets to be supplied via environment / secrets manager (no defaults).
+# Usage: docker compose -f docker-compose.prod.yml up --build -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cyberlab-prod-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+    volumes:
+      - cyberlab_prod_pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rust-engine:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.rust
+    container_name: cyberlab-prod-rust-engine
+    restart: always
+    environment:
+      RUST_ENGINE_BIND: "0.0.0.0:8090"
+      RUST_INTERNAL_TOKEN: ${RUST_INTERNAL_TOKEN:?RUST_INTERNAL_TOKEN is required}
+      RUST_LOG: info
+    expose:
+      - "8090"
+    networks:
+      - internal
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8090/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  python-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberlab-prod-python-api
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rust-engine:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?POSTGRES_USER is required}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:?POSTGRES_DB is required}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY (>=32 chars) is required}
+      RUST_ENGINE_URL: http://rust-engine:8090
+      RUST_INTERNAL_TOKEN: ${RUST_INTERNAL_TOKEN:?RUST_INTERNAL_TOKEN is required}
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS must match deployed frontend origin}
+      ALLOWED_SCAN_CIDRS: ${ALLOWED_SCAN_CIDRS:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-10485760}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+    expose:
+      - "8000"
+    networks:
+      - internal
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.frontend
+    container_name: cyberlab-prod-frontend
+    restart: always
+    depends_on:
+      python-api:
+        condition: service_healthy
+    ports:
+      - "${PUBLIC_HTTP_PORT:-80}:80"
+    networks:
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+networks:
+  internal:
+    driver: bridge
+    internal: true
+  edge:
+    driver: bridge
+
+volumes:
+  cyberlab_prod_pgdata:
+    driver: local
