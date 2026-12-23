@@ -1,8 +1,9 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder';
+import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { AppShell } from '@/layouts/AppShell';
-import { DASHBOARD_NAV, TOOLS } from '@/lib/tools';
+import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
 import { SettingsPage } from '@/pages/SettingsPage';
@@ -20,7 +21,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <ToolWorkspacePlaceholder tool={DASHBOARD_NAV} />,
+        element: <DashboardPage />,
       },
       ...TOOLS.map((tool) => ({
         path: tool.route.replace(/^\//, ''),
