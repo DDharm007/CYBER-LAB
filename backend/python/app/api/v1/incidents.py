@@ -1,7 +1,9 @@
+import hashlib
+import json
 import uuid
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
@@ -10,7 +12,10 @@ from app.core.rbac import require_permission
 from app.database.session import get_db
 from app.models.incidents import Incident
 from app.repositories.incident_repository import IncidentRepository
+from app.repositories.platform_repository import PlatformRepository
 from app.schemas.incidents import (
+    AddEvidenceRequest,
+    AddNoteRequest,
     CreateIncidentRequest,
     EvidencePublic,
     IncidentDetailPublic,
@@ -214,3 +219,128 @@ def update_incident(
         metadata={"changes": changes},
     )
     return _to_detail(_get_incident_or_404(db, str(inc.id)))
+
+
+@router.post("/{incident_id}/evidence", response_model=EvidencePublic, status_code=201)
+def add_evidence(
+    incident_id: str,
+    payload: AddEvidenceRequest,
+    user: UserRecord = Depends(require_permission("incidents:write")),
+    db: Session = Depends(get_db),
+) -> EvidencePublic:
+    inc = _get_incident_or_404(db, incident_id)
+    digest = hashlib.sha256(payload.content.encode("utf-8")).hexdigest()
+    ev = IncidentRepository(db).add_evidence(
+        incident_id=inc.id,
+        evidence_type=payload.evidence_type,
+        title=payload.title,
+        content=payload.content,
+        sha256_hash=digest,
+        metadata=payload.metadata,
+        added_by_id=uuid.UUID(user.id),
+    )
+    timeline = list(inc.timeline or [])
+    timeline.append(
+        _timeline_entry(
+            user.username,
+            "evidence_added",
+            f"Attached '{payload.title}' ({payload.evidence_type}, sha256:{digest[:12]})",
+        )
+    )
+    inc.timeline = timeline
+    db.commit()
+    return EvidencePublic(
+        id=str(ev.id),
+        evidence_type=ev.evidence_type,
+        title=ev.title,
+        content=ev.content,
+        sha256_hash=ev.sha256_hash,
+        metadata=ev.metadata_json or {},
+        created_at=ev.created_at,
+    )
+
+
+@router.post("/{incident_id}/notes", response_model=IncidentDetailPublic)
+def add_investigation_note(
+    incident_id: str,
+    payload: AddNoteRequest,
+    user: UserRecord = Depends(require_permission("incidents:write")),
+    db: Session = Depends(get_db),
+) -> IncidentDetailPublic:
+    inc = _get_incident_or_404(db, incident_id)
+    timeline = list(inc.timeline or [])
+    timeline.append(_timeline_entry(user.username, "note", payload.note.strip()))
+    inc.timeline = timeline
+    db.commit()
+    return _to_detail(_get_incident_or_404(db, str(inc.id)))
+
+
+@router.get("/{incident_id}/report")
+def export_incident_report(
+    incident_id: str,
+    format: str = Query(default="markdown", pattern="^(json|markdown)$"),
+    user: UserRecord = Depends(require_permission("reports:export")),
+    db: Session = Depends(get_db),
+) -> Response:
+    inc = _get_incident_or_404(db, incident_id)
+    detail = _to_detail(inc)
+
+    PlatformRepository(db).add_report(
+        title=f"Incident Report {inc.incident_key}",
+        report_type="incident",
+        format=format,
+        source_tool="incident-response",
+        source_id=str(inc.id),
+        payload=detail.model_dump(mode="json"),
+        generated_by_id=uuid.UUID(user.id),
+    )
+
+    if format == "json":
+        return Response(
+            content=json.dumps(detail.model_dump(mode="json"), indent=2),
+            media_type="application/json",
+            headers={"Content-Disposition": f'attachment; filename="{inc.incident_key}.json"'},
+        )
+
+    containment_lines = [
+        f"- [{'x' if c.get('done') else ' '}] {c.get('label')}"
+        for c in detail.containment_checklist
+    ]
+    remediation_lines = [
+        f"- [{'x' if r.get('done') else ' '}] {r.get('label')}"
+        for r in detail.remediation_checklist
+    ]
+    lines = [
+        f"# Incident Report: {inc.incident_key} — {inc.title}",
+        "",
+        f"- **Severity**: {inc.severity.upper()}",
+        f"- **Status**: {inc.status}",
+        f"- **Category**: {inc.category}",
+        f"- **Created**: {inc.created_at.isoformat()}",
+        "",
+        "## Description",
+        inc.description or "_No description recorded._",
+        "",
+        "## Containment Checklist",
+        *containment_lines,
+        "",
+        "## Remediation Checklist",
+        *remediation_lines,
+        "",
+        "## Evidence",
+        *[
+            f"- **{e.title}** (`{e.evidence_type}`, sha256: `{e.sha256_hash or 'n/a'}`)"
+            for e in detail.evidence
+        ],
+        "",
+        "## Investigation Timeline",
+        *[
+            f"- `{t.get('timestamp')}` **{t.get('actor')}** ({t.get('action')}): {t.get('detail')}"
+            for t in detail.timeline
+        ],
+    ]
+    return Response(
+        content="\n".join(lines),
+        media_type="text/markdown",
+        headers={"Content-Disposition": f'attachment; filename="{inc.incident_key}.md"'},
+    )
