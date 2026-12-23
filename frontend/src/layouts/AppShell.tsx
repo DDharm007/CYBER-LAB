@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ChevronLeft,
   ChevronRight,
+  LogOut,
   Menu,
   Search,
   Settings,
@@ -9,10 +10,13 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { CommandPalette } from '@/components/CommandPalette';
+import { Badge } from '@/components/ui';
+import { apiRequest } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { DASHBOARD_NAV, findToolByPath, TOOL_CATEGORIES, TOOLS } from '@/lib/tools';
+import { useAuthStore } from '@/stores/authStore';
 
 interface HealthPayload {
   status: 'healthy' | 'degraded';
@@ -33,9 +37,27 @@ async function fetchHealth(): Promise<HealthPayload> {
 
 export function AppShell() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user);
+  const refreshToken = useAuthStore((s) => s.refreshToken);
+  const clearSession = useAuthStore((s) => s.clearSession);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  const handleLogout = async () => {
+    try {
+      await apiRequest('/auth/logout', {
+        method: 'POST',
+        body: { refresh_token: refreshToken },
+        skipAuth: true,
+      });
+    } catch {
+      // Clear local session regardless of network outcome
+    }
+    clearSession();
+    navigate('/login', { replace: true });
+  };
 
   const activeItem = findToolByPath(location.pathname);
 
@@ -304,6 +326,26 @@ export function AppShell() {
               <span className={cn('h-1.5 w-1.5 rounded-full', statusMeta.dot)} aria-hidden="true" />
               <span className={cn('hidden md:inline', statusMeta.text)}>{statusMeta.label}</span>
             </div>
+
+            {user && (
+              <div className="flex items-center gap-2 pl-2 border-l border-edge">
+                <span className="hidden sm:inline text-xs font-medium text-primary truncate max-w-[120px]">
+                  {user.username}
+                </span>
+                <Badge tone="accent" className="hidden md:inline-flex">
+                  {user.role}
+                </Badge>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  aria-label="Sign out"
+                  title="Sign out"
+                  className="h-7 w-7 flex items-center justify-center rounded-sm border border-edge bg-canvas text-secondary hover:text-critical hover:border-critical/40 transition-colors"
+                >
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
         </header>
 
