@@ -1,0 +1,182 @@
+[
+  {
+    "cve_id": "CVE-2024-6387",
+    "component": "openssh",
+    "title": "OpenSSH regreSSHion unauthenticated remote code execution",
+    "severity": "high",
+    "cvss_score": 8.1,
+    "affected_below": "9.8",
+    "remediation": "Upgrade OpenSSH to 9.8p1 or later, or apply vendor backported security updates.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387"
+  },
+  {
+    "cve_id": "CVE-2023-38408",
+    "component": "openssh",
+    "title": "OpenSSH forwarded ssh-agent remote code execution",
+    "severity": "critical",
+    "cvss_score": 9.8,
+    "affected_below": "9.3",
+    "remediation": "Upgrade OpenSSH to 9.3p2+ and avoid forwarding ssh-agent to untrusted hosts.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-38408"
+  },
+  {
+    "cve_id": "CVE-2022-3602",
+    "component": "openssl",
+    "title": "OpenSSL X.509 email address buffer overflow",
+    "severity": "high",
+    "cvss_score": 7.5,
+    "affected_below": "3.0.7",
+    "remediation": "Upgrade OpenSSL to 3.0.7 or newer.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2022-3602"
+  },
+  {
+    "cve_id": "CVE-2023-0286",
+    "component": "openssl",
+    "title": "OpenSSL X.400 address type confusion vulnerability",
+    "severity": "high",
+    "cvss_score": 7.4,
+    "affected_below": "3.0.8",
+    "remediation": "Upgrade OpenSSL to 3.0.8+ (or 1.1.1t+ on the 1.1.1 branch).",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-0286"
+  },
+  {
+    "cve_id": "CVE-2022-41741",
+    "component": "nginx",
+    "title": "Nginx ngx_http_mp4_module memory corruption",
+    "severity": "high",
+    "cvss_score": 7.8,
+    "affected_below": "1.23.2",
+    "remediation": "Upgrade Nginx to 1.23.2+ or 1.22.1+ stable release.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2022-41741"
+  },
+  {
+    "cve_id": "CVE-2021-23017",
+    "component": "nginx",
+    "title": "Nginx DNS resolver off-by-one heap write",
+    "severity": "high",
+    "cvss_score": 7.7,
+    "affected_below": "1.21.0",
+    "remediation": "Upgrade Nginx to 1.21.0 or 1.20.1+.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-23017"
+  },
+  {
+    "cve_id": "CVE-2024-38476",
+    "component": "apache",
+    "title": "Apache HTTP Server backend output handling vulnerability",
+    "severity": "critical",
+    "cvss_score": 9.8,
+    "affected_below": "2.4.60",
+    "remediation": "Upgrade Apache HTTP Server to 2.4.60 or later.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-38476"
+  },
+  {
+    "cve_id": "CVE-2021-41773",
+    "component": "apache",
+    "title": "Apache HTTP Server path traversal and RCE",
+    "severity": "critical",
+    "cvss_score": 9.8,
+    "affected_below": "2.4.51",
+    "remediation": "Upgrade Apache HTTP Server to 2.4.51 or later and restrict Directory access.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773"
+  },
+  {
+    "cve_id": "CVE-2024-10979",
+    "component": "postgresql",
+    "title": "PostgreSQL PL/Perl environment variable modification",
+    "severity": "high",
+    "cvss_score": 8.8,
+    "affected_below": "16.5",
+    "remediation": "Upgrade PostgreSQL to 16.5+ (or matching 15.9+/14.14+ patch release).",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-10979"
+  },
+  {
+    "cve_id": "CVE-2023-2454",
+    "component": "postgresql",
+    "title": "PostgreSQL CREATE SCHEMA privilege escalation",
+    "severity": "high",
+    "cvss_score": 7.2,
+    "affected_below": "15.3",
+    "remediation": "Upgrade PostgreSQL to 15.3 or newer.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-2454"
+  },
+  {
+    "cve_id": "CVE-2022-0543",
+    "component": "redis",
+    "title": "Redis Lua sandbox escape remote code execution (Debian/Ubuntu)",
+    "severity": "critical",
+    "cvss_score": 10.0,
+    "affected_below": "6.2.7",
+    "remediation": "Update Redis package and restrict network exposure using authentication and ACLs.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2022-0543"
+  },
+  {
+    "cve_id": "CVE-2023-41056",
+    "component": "redis",
+    "title": "Redis integer overflow leading to heap corruption",
+    "severity": "high",
+    "cvss_score": 7.5,
+    "affected_below": "7.2.1",
+    "remediation": "Upgrade Redis to 7.2.1 or newer.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-41056"
+  },
+  {
+    "cve_id": "CVE-2023-22084",
+    "component": "mysql",
+    "title": "MySQL Server InnoDB denial of service",
+    "severity": "medium",
+    "cvss_score": 4.9,
+    "affected_below": "8.0.35",
+    "remediation": "Apply Oracle Critical Patch Update / upgrade MySQL to 8.0.35+.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-22084"
+  },
+  {
+    "cve_id": "CVE-2024-22019",
+    "component": "nodejs",
+    "title": "Node.js HTTP unbounded chunk extension DoS",
+    "severity": "high",
+    "cvss_score": 7.5,
+    "affected_below": "20.11.1",
+    "remediation": "Upgrade Node.js to 20.11.1+, 18.19.1+, or 22.x LTS.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2024-22019"
+  },
+  {
+    "cve_id": "CVE-2021-44228",
+    "component": "log4j",
+    "title": "Apache Log4j2 JNDI remote code execution (Log4Shell)",
+    "severity": "critical",
+    "cvss_score": 10.0,
+    "affected_below": "2.17.1",
+    "remediation": "Upgrade Log4j2 to 2.17.1+ and remove JndiLookup class from legacy deployments.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+  },
+  {
+    "cve_id": "CVE-2022-22965",
+    "component": "spring",
+    "title": "Spring Framework remote code execution (Spring4Shell)",
+    "severity": "critical",
+    "cvss_score": 9.8,
+    "affected_below": "5.3.18",
+    "remediation": "Upgrade Spring Framework to 5.3.18+ or 6.x.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2022-22965"
+  },
+  {
+    "cve_id": "CVE-2023-45803",
+    "component": "urllib3",
+    "title": "urllib3 request body not stripped on HTTP redirect",
+    "severity": "medium",
+    "cvss_score": 4.2,
+    "affected_below": "2.0.7",
+    "remediation": "Upgrade urllib3 to 2.0.7+ (or 1.26.18+).",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2023-45803"
+  },
+  {
+    "cve_id": "CVE-2011-2523",
+    "component": "vsftpd",
+    "title": "vsftpd 2.3.4 backdoor command execution",
+    "severity": "critical",
+    "cvss_score": 9.8,
+    "affected_below": "2.3.5",
+    "remediation": "Replace vsftpd 2.3.4 immediately and prefer SFTP/SSH over plain FTP.",
+    "reference": "https://nvd.nist.gov/vuln/detail/CVE-2011-2523"
+  }
+]
