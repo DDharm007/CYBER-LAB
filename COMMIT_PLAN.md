@@ -10,9 +10,9 @@
 | 06 | M03 | `feat(auth): implement authentication and protected routes` | DONE | `ff05070` |
 | 07 | M03 | `feat(auth): add roles permissions sessions and audit logging` | DONE | `40c4f95` |
 | 08 | M04 | `feat(db): configure postgres sqlalchemy and alembic` | DONE | `30f251b` |
-| 09 | M04 | `feat(db): implement core data models and repository services` | IN_PROGRESS | — |
-| 10 | M05 | `feat(dashboard): implement live security overview` | PENDING | — |
-| 11 | M05 | `feat(dashboard): integrate analytics activity and tool status` | PENDING | — |
+| 09 | M04 | `feat(db): implement core data models and repository services` | DONE | `6977ac8` |
+| 10 | M05 | `feat(dashboard): implement live security overview` | DONE | `f0453d6` |
+| 11 | M05 | `feat(dashboard): integrate analytics activity and tool status` | IN_PROGRESS | — |
 | 12 | M06 | `feat(network): implement target validation and host discovery` | PENDING | — |
 | 13 | M06 | `feat(network): implement port and service scanning engine` | PENDING | — |
 | 14 | M06 | `feat(network): integrate scanner workspace history and reports` | PENDING | — |

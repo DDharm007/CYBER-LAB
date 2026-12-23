@@ -11,6 +11,8 @@ import {
   type ColumnDef,
   type SeverityLevel,
 } from '@/components/ui';
+import { SeverityChart, type SeverityBucket } from '@/features/dashboard/SeverityChart';
+import { ToolStatusGrid, type ToolStatusItem } from '@/features/dashboard/ToolStatusGrid';
 import { apiRequest } from '@/lib/api';
 
 interface OverviewResponse {
@@ -48,6 +50,17 @@ interface OverviewResponse {
   }[];
 }
 
+interface AnalyticsResponse {
+  severity_breakdown: SeverityBucket[];
+  scan_volume_by_tool: { tool_name: string; count: number }[];
+}
+
+interface ToolStatusResponse {
+  database_status: string;
+  rust_engine_status: string;
+  tools: ToolStatusItem[];
+}
+
 function toSeverity(value: string): SeverityLevel {
   const lowered = value.toLowerCase();
   if (lowered === 'critical' || lowered === 'high' || lowered === 'medium' || lowered === 'low') {
@@ -60,6 +73,16 @@ export function DashboardPage() {
   const overviewQuery = useQuery({
     queryKey: ['dashboard-overview'],
     queryFn: () => apiRequest<OverviewResponse>('/dashboard/overview'),
+  });
+
+  const analyticsQuery = useQuery({
+    queryKey: ['dashboard-analytics'],
+    queryFn: () => apiRequest<AnalyticsResponse>('/dashboard/analytics'),
+  });
+
+  const toolStatusQuery = useQuery({
+    queryKey: ['dashboard-tool-status'],
+    queryFn: () => apiRequest<ToolStatusResponse>('/dashboard/tool-status'),
   });
 
   const data = overviewQuery.data;
@@ -136,28 +159,21 @@ export function DashboardPage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <Panel
-          title="Recent Operations"
-          subtitle="Latest recorded scans and analysis executions"
-          noPadding
+          title="Findings by Severity"
+          subtitle="Aggregated across threats, vulnerabilities, and events"
+          className="lg:col-span-2"
         >
-          <DataTable
-            columns={scanColumns}
-            rows={data?.recent_scans ?? []}
-            rowKey={(s) => s.id}
-            loading={overviewQuery.isLoading}
-            emptyTitle="No operations recorded yet"
-            emptyDescription="Run an authorised network scan, phishing check, or log analysis to populate history."
-          />
+          <SeverityChart data={analyticsQuery.data?.severity_breakdown ?? []} />
         </Panel>
 
         <Panel
           title="Active Incidents"
-          subtitle="Investigations awaiting containment or resolution"
+          subtitle="Open investigations"
           actions={
             <Link to="/tools/incidents" className="text-xs text-accent hover:underline">
-              Open workspace
+              View all
             </Link>
           }
           noPadding
@@ -165,7 +181,7 @@ export function DashboardPage() {
           {!overviewQuery.isLoading && (data?.active_incidents.length ?? 0) === 0 ? (
             <EmptyState
               title="No active incidents"
-              description="Escalated alerts and manual investigations will appear here."
+              description="Escalated alerts and manual investigations appear here."
             />
           ) : (
             <ul className="divide-y divide-edge">
@@ -187,19 +203,47 @@ export function DashboardPage() {
       </div>
 
       <Panel
-        title="Latest Security Events"
-        subtitle="Normalized telemetry ingested into Mini SIEM"
-        noPadding
+        title="Module Availability"
+        subtitle={
+          toolStatusQuery.data
+            ? `Database: ${toolStatusQuery.data.database_status} · Rust Engine: ${toolStatusQuery.data.rust_engine_status}`
+            : 'Checking runtime availability...'
+        }
       >
-        <DataTable
-          columns={eventColumns}
-          rows={data?.recent_events ?? []}
-          rowKey={(e) => e.id}
-          loading={overviewQuery.isLoading}
-          emptyTitle="No security events yet"
-          emptyDescription="Events emitted by phishing checks, log analyses, brute-force detections, and SIEM ingestion appear here."
-        />
+        <ToolStatusGrid tools={toolStatusQuery.data?.tools ?? []} />
       </Panel>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <Panel
+          title="Recent Operations"
+          subtitle="Latest recorded scans and analysis executions"
+          noPadding
+        >
+          <DataTable
+            columns={scanColumns}
+            rows={data?.recent_scans ?? []}
+            rowKey={(s) => s.id}
+            loading={overviewQuery.isLoading}
+            emptyTitle="No operations recorded yet"
+            emptyDescription="Run an authorised network scan, phishing check, or log analysis to populate history."
+          />
+        </Panel>
+
+        <Panel
+          title="Latest Security Events"
+          subtitle="Normalized telemetry ingested into Mini SIEM"
+          noPadding
+        >
+          <DataTable
+            columns={eventColumns}
+            rows={data?.recent_events ?? []}
+            rowKey={(e) => e.id}
+            loading={overviewQuery.isLoading}
+            emptyTitle="No security events yet"
+            emptyDescription="Events emitted by integrated security tools appear here."
+          />
+        </Panel>
+      </div>
     </div>
   );
 }

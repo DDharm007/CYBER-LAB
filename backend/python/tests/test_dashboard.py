@@ -76,3 +76,16 @@ def test_dashboard_overview_reflects_real_database_records(
     assert len(res.json()["recent_scans"]) == 1
     assert len(res.json()["recent_events"]) == 1
     assert len(res.json()["active_incidents"]) == 1
+
+    analytics = test_client.get("/api/v1/dashboard/analytics", headers=hdr)
+    assert analytics.status_code == 200
+    buckets = {b["severity"]: b["count"] for b in analytics.json()["severity_breakdown"]}
+    assert buckets["high"] == 2
+    assert analytics.json()["scan_volume_by_tool"] == [
+        {"tool_name": "network-scanner", "count": 1}
+    ]
+
+    status_res = test_client.get("/api/v1/dashboard/tool-status", headers=hdr)
+    assert status_res.status_code == 200
+    assert status_res.json()["database_status"] == "online"
+    assert len(status_res.json()["tools"]) == 10
