@@ -10,9 +10,9 @@ from app.core.rbac import require_permission
 from app.database.session import get_db
 from app.engines.phishing_email import analyze_email
 from app.engines.phishing_url import analyze_url
+from app.engines.siem_correlation import ingest_and_correlate
 from app.models.scans import ScanResult
 from app.repositories.scan_repository import ScanRepository
-from app.repositories.siem_repository import SiemRepository
 from app.services.auth_service import UserRecord
 
 router = APIRouter(prefix="/tools/phishing-detector", tags=["phishing-detector"])
@@ -73,7 +73,8 @@ def _persist_analysis(
     )
 
     if risk_level in {"high", "critical"}:
-        SiemRepository(db).record_event(
+        ingest_and_correlate(
+            db,
             source_tool=TOOL_NAME,
             event_type=f"phishing.{kind}_detected",
             severity=risk_level,

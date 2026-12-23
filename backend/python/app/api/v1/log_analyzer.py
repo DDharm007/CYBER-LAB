@@ -23,9 +23,9 @@ from app.core.config import Settings, get_settings
 from app.core.rbac import require_permission
 from app.database.session import get_db
 from app.engines.log_analyzer import analyze_log_lines
+from app.engines.siem_correlation import ingest_and_correlate
 from app.models.scans import ScanResult, ScanSession
 from app.repositories.scan_repository import ScanRepository
-from app.repositories.siem_repository import SiemRepository
 from app.services.auth_service import UserRecord
 
 router = APIRouter(prefix="/tools/log-analyzer", tags=["log-analyzer"])
@@ -135,7 +135,8 @@ async def analyze_logs(
 
     high_count = sum(1 for f in analysis["findings"] if f["severity"] in {"high", "critical"})
     if high_count > 0:
-        SiemRepository(db).record_event(
+        ingest_and_correlate(
+            db,
             source_tool=TOOL_NAME,
             event_type="logs.high_severity_findings",
             severity="high",

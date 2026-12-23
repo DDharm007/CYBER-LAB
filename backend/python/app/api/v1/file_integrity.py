@@ -10,8 +10,8 @@ from app.core.config import Settings, get_settings
 from app.core.rbac import require_permission
 from app.database.session import get_db
 from app.engines.file_integrity import IntegrityPathError, diff_baseline, scan_directory_hashes
+from app.engines.siem_correlation import ingest_and_correlate
 from app.models.integrity import IntegrityRecord
-from app.repositories.siem_repository import SiemRepository
 from app.services.auth_service import UserRecord
 
 router = APIRouter(prefix="/tools/file-integrity", tags=["file-integrity"])
@@ -158,8 +158,8 @@ async def verify_baseline(
     db.commit()
 
     if diff["drift_count"] > 0:
-        siem = SiemRepository(db)
-        ev = siem.record_event(
+        ingest_and_correlate(
+            db,
             source_tool=TOOL_NAME,
             event_type="integrity.drift_detected",
             severity="high",
@@ -168,15 +168,6 @@ async def verify_baseline(
                 f"{diff['added_count']} added, {diff['deleted_count']} deleted"
             ),
             payload={"baseline_name": baseline_name, "drift_count": diff["drift_count"]},
-        )
-        siem.record_threat(
-            rule_id="FIM-001",
-            title=f"File integrity drift on '{baseline_name}'",
-            severity="high",
-            source_tool=TOOL_NAME,
-            source_event_id=ev.id,
-            description=ev.message,
-            indicators={"modified": diff["modified_count"], "deleted": diff["deleted_count"]},
         )
 
     return {
