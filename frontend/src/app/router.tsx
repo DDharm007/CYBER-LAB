@@ -4,6 +4,7 @@ import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder'
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
 import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
+import { PhishingDetectorPage } from '@/features/phishing-detector/PhishingDetectorPage';
 import { AppShell } from '@/layouts/AppShell';
 import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
@@ -32,6 +33,8 @@ export const router = createBrowserRouter([
             <NetworkScannerPage />
           ) : tool.id === 'password-analyzer' ? (
             <PasswordAnalyzerPage />
+          ) : tool.id === 'phishing-detector' ? (
+            <PhishingDetectorPage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),

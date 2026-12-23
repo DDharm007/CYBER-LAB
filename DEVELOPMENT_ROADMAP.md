@@ -9,7 +9,7 @@
 | 05 | Security Dashboard | 10–11 | DONE | Real DB-derived metrics, severity analytics, recent scans/events, tool health status, truthful empty states | `/dashboard/overview`, `/analytics`, `/tool-status`, Recharts severity chart, 10-tool status grid; commits 10–11 |
 | 06 | Network Scanner (Tool 01) | 12–14 | DONE | Authorized target validation, Rust/Python scanning engine, progress, history, JSON/CSV export, tests | Policy + Rust `network-engine` + Python fallback + real ephemeral TCP tests + UI workspace; commits 12–14 |
 | 07 | Password Analyzer (Tool 02) | 15–16 | DONE | Entropy, length, distribution, patterns, local dictionary check, zero storage/logging, UI & tests | In-memory engine + CSPRNG generator + zero-persistence test + UI workspace; commits 15–16 |
-| 08 | Phishing Detector (Tool 03) | 17–19 | PENDING | URL/domain/homograph/email header analysis, SSRF guard, risk score, UI & tests | — |
+| 08 | Phishing Detector (Tool 03) | 17–19 | DONE | URL/domain/homograph/email header analysis, SSRF guard, risk score, UI & tests | SSRF guard + URL + email engines + SIEM event emission + non-clickable UI; commits 17–19 |
 | 09 | Log Analyzer (Tool 04) | 20–21 | PENDING | Streaming upload/parse, format detection, failed login detection, IP extraction, timeline, export, tests | — |
 | 10 | File Integrity Monitor (Tool 05) | 22–23 | PENDING | Streaming SHA-256 hashing, baseline CRUD, drift detection (new/modified/deleted), worker integration, tests | — |
 | 11 | Mini SIEM (Tool 06) | 24–26 | PENDING | Event ingestion API, normalized schema, correlation/detection rules, alert management, tests | — |

@@ -17,10 +17,10 @@
 | 13 | M06 | `feat(network): implement port and service scanning engine` | DONE | `86c5d3a` |
 | 14 | M06 | `feat(network): integrate scanner workspace history and reports` | DONE | `27f30cd` |
 | 15 | M07 | `feat(password): implement password strength analysis engine` | DONE | `ff9dbb0` |
-| 16 | M07 | `feat(password): build advanced password analyzer interface` | IN_PROGRESS | — |
-| 17 | M08 | `feat(phishing): implement URL and domain analysis` | PENDING | — |
-| 18 | M08 | `feat(phishing): add secure email and threat indicators analysis` | PENDING | — |
-| 19 | M08 | `feat(phishing): integrate risk scoring and investigation interface` | PENDING | — |
+| 16 | M07 | `feat(password): build advanced password analyzer interface` | DONE | `a780e3b` |
+| 17 | M08 | `feat(phishing): implement URL and domain analysis` | DONE | `69932bb` |
+| 18 | M08 | `feat(phishing): add secure email and threat indicators analysis` | DONE | `f1958e7` |
+| 19 | M08 | `feat(phishing): integrate risk scoring and investigation interface` | IN_PROGRESS | — |
 | 20 | M09 | `feat(logs): implement log ingestion and parsing engine` | PENDING | — |
 | 21 | M09 | `feat(logs): add detection timeline filtering and reporting` | PENDING | — |
 | 22 | M10 | `feat(integrity): implement hashing and baseline engine` | PENDING | — |
