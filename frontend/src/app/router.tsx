@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { FileIntegrityPage } from '@/features/file-integrity/FileIntegrityPage';
 import { LogAnalyzerPage } from '@/features/log-analyzer/LogAnalyzerPage';
 import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
 import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
@@ -38,6 +39,8 @@ export const router = createBrowserRouter([
             <PhishingDetectorPage />
           ) : tool.id === 'log-analyzer' ? (
             <LogAnalyzerPage />
+          ) : tool.id === 'file-integrity' ? (
+            <FileIntegrityPage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),
