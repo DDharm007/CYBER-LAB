@@ -20,9 +20,9 @@
 | 16 | M07 | `feat(password): build advanced password analyzer interface` | DONE | `a780e3b` |
 | 17 | M08 | `feat(phishing): implement URL and domain analysis` | DONE | `69932bb` |
 | 18 | M08 | `feat(phishing): add secure email and threat indicators analysis` | DONE | `f1958e7` |
-| 19 | M08 | `feat(phishing): integrate risk scoring and investigation interface` | IN_PROGRESS | — |
-| 20 | M09 | `feat(logs): implement log ingestion and parsing engine` | PENDING | — |
-| 21 | M09 | `feat(logs): add detection timeline filtering and reporting` | PENDING | — |
+| 19 | M08 | `feat(phishing): integrate risk scoring and investigation interface` | DONE | `cf9a8dd` |
+| 20 | M09 | `feat(logs): implement log ingestion and parsing engine` | DONE | `4e7630e` |
+| 21 | M09 | `feat(logs): add detection timeline filtering and reporting` | IN_PROGRESS | — |
 | 22 | M10 | `feat(integrity): implement hashing and baseline engine` | PENDING | — |
 | 23 | M10 | `feat(integrity): add file change tracking and monitoring interface` | PENDING | — |
 | 24 | M11 | `feat(siem): implement security event ingestion pipeline` | PENDING | — |

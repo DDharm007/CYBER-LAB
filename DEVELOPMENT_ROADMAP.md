@@ -10,7 +10,7 @@
 | 06 | Network Scanner (Tool 01) | 12–14 | DONE | Authorized target validation, Rust/Python scanning engine, progress, history, JSON/CSV export, tests | Policy + Rust `network-engine` + Python fallback + real ephemeral TCP tests + UI workspace; commits 12–14 |
 | 07 | Password Analyzer (Tool 02) | 15–16 | DONE | Entropy, length, distribution, patterns, local dictionary check, zero storage/logging, UI & tests | In-memory engine + CSPRNG generator + zero-persistence test + UI workspace; commits 15–16 |
 | 08 | Phishing Detector (Tool 03) | 17–19 | DONE | URL/domain/homograph/email header analysis, SSRF guard, risk score, UI & tests | SSRF guard + URL + email engines + SIEM event emission + non-clickable UI; commits 17–19 |
-| 09 | Log Analyzer (Tool 04) | 20–21 | PENDING | Streaming upload/parse, format detection, failed login detection, IP extraction, timeline, export, tests | — |
+| 09 | Log Analyzer (Tool 04) | 20–21 | DONE | Streaming upload/parse, format detection, failed login detection, IP extraction, timeline, export, tests | 4-format streaming parser + unquote probe detection + 413 limit + Recharts timeline UI; commits 20–21 |
 | 10 | File Integrity Monitor (Tool 05) | 22–23 | PENDING | Streaming SHA-256 hashing, baseline CRUD, drift detection (new/modified/deleted), worker integration, tests | — |
 | 11 | Mini SIEM (Tool 06) | 24–26 | PENDING | Event ingestion API, normalized schema, correlation/detection rules, alert management, tests | — |
 | 12 | Brute-Force Detector (Tool 07) | 27–28 | PENDING | Failed-login aggregation, sliding windows, thresholds, false-positive marking, alert integration, tests | — |
