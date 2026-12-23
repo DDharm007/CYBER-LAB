@@ -22,7 +22,16 @@ function renderShell(initialPath = '/') {
       <MemoryRouter initialEntries={[initialPath]}>
         <Routes>
           <Route path="/" element={<AppShell />}>
-            <Route index element={<ToolWorkspacePlaceholder tool={DASHBOARD_NAV} />} />
+            <Route
+              index
+              element={
+                <div>
+                  <ToolWorkspacePlaceholder tool={DASHBOARD_NAV} />
+                  <input aria-label="Test input" />
+                </div>
+              }
+            />
+            <Route path="reports" element={<div>Reports Workspace</div>} />
             {TOOLS.map((t) => (
               <Route
                 key={t.id}
@@ -58,5 +67,30 @@ describe('AppShell & CommandPalette', () => {
     const menuBtn = screen.getByRole('button', { name: 'Open navigation menu' });
     fireEvent.click(menuBtn);
     expect(await screen.findByRole('dialog', { name: 'Mobile navigation' })).toBeInTheDocument();
+  });
+
+  it('provides skip link, opens shortcuts modal on ?, and supports G+R chord navigation', async () => {
+    renderShell('/');
+    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute(
+      'href',
+      '#main-content',
+    );
+
+    fireEvent.keyDown(window, { key: '?' });
+    expect(await screen.findByRole('dialog', { name: 'Keyboard Shortcuts' })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Keyboard Shortcuts' })).not.toBeInTheDocument();
+
+    // Ignored inside inputs
+    const input = screen.getByRole('textbox', { name: 'Test input' });
+    fireEvent.keyDown(input, { key: 'g' });
+    fireEvent.keyDown(input, { key: 'r' });
+    expect(screen.queryByText('Reports Workspace')).not.toBeInTheDocument();
+
+    // Works globally
+    fireEvent.keyDown(window, { key: 'g' });
+    fireEvent.keyDown(window, { key: 'r' });
+    expect(await screen.findByText('Reports Workspace')).toBeInTheDocument();
   });
 });

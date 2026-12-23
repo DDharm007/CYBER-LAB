@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FileBarChart2,
+  Keyboard,
   LogOut,
   Menu,
   Search,
@@ -10,10 +11,11 @@ import {
   Shield,
   X,
 } from 'lucide-react';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { CommandPalette } from '@/components/CommandPalette';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { KeyboardShortcutsModal } from '@/components/KeyboardShortcutsModal';
 import { Badge, Skeleton } from '@/components/ui';
 import { apiRequest } from '@/lib/api';
 import { cn } from '@/lib/cn';
@@ -46,6 +48,8 @@ export function AppShell() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const pendingChordRef = useRef<number | null>(null);
 
   const handleLogout = async () => {
     try {
@@ -71,15 +75,58 @@ export function AppShell() {
   });
 
   useEffect(() => {
+    const isEditableTarget = (target: EventTarget | null): boolean => {
+      if (!(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setShortcutsOpen(false);
         setPaletteOpen((open) => !open);
+        return;
+      }
+
+      if (e.ctrlKey || e.metaKey || e.altKey || isEditableTarget(e.target)) {
+        return;
+      }
+
+      if (e.key === '?') {
+        e.preventDefault();
+        setPaletteOpen(false);
+        setShortcutsOpen((open) => !open);
+        return;
+      }
+
+      const lower = e.key.toLowerCase();
+      const now = Date.now();
+      if (pendingChordRef.current && now - pendingChordRef.current <= 1000) {
+        const routes: Record<string, string> = {
+          d: '/',
+          s: '/tools/siem',
+          i: '/tools/incidents',
+          r: '/reports',
+        };
+        const dest = routes[lower];
+        pendingChordRef.current = null;
+        if (dest) {
+          e.preventDefault();
+          navigate(dest);
+          return;
+        }
+      }
+
+      if (lower === 'g') {
+        pendingChordRef.current = now;
+      } else {
+        pendingChordRef.current = null;
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [navigate]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -273,6 +320,13 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen bg-canvas text-primary flex">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:rounded-sm focus:bg-accent focus:text-white focus:text-xs focus:font-medium"
+      >
+        Skip to main content
+      </a>
+
       {/* Desktop navigation rail */}
       <aside
         className={cn(
@@ -335,6 +389,16 @@ export function AppShell() {
               </kbd>
             </button>
 
+            <button
+              type="button"
+              onClick={() => setShortcutsOpen(true)}
+              aria-label="Show keyboard shortcuts"
+              title="Keyboard shortcuts (?)"
+              className="hidden sm:flex h-7 w-7 items-center justify-center rounded-sm border border-edge bg-canvas text-secondary hover:text-primary hover:border-[#3a3e4d] transition-colors"
+            >
+              <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+
             <div
               className="flex items-center gap-1.5 h-7 px-2.5 rounded-sm border border-edge bg-canvas text-[11px] font-mono"
               title={
@@ -369,7 +433,11 @@ export function AppShell() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 md:p-6 max-w-[1440px] w-full mx-auto">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 p-4 md:p-6 max-w-[1440px] w-full mx-auto focus:outline-none"
+        >
           <ErrorBoundary>
             <Suspense
               fallback={
@@ -387,6 +455,7 @@ export function AppShell() {
       </div>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <KeyboardShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
   );
 }

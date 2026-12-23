@@ -42,9 +42,9 @@
 | 38 | M16 | `feat(integration): implement unified findings and history` | DONE | `a139c38` |
 | 39 | M16 | `feat(integration): connect security events to incident response` | DONE | `f6abd00` |
 | 40 | M17 | `feat(reports): implement export and report generation` | DONE | `2a7f746` |
-| 41 | M17 | `feat(analytics): add cross-tool security visualisations` | IN_PROGRESS | — |
-| 42 | M18 | `polish(ui): refine all security workspaces and responsive layouts` | PENDING | — |
-| 43 | M18 | `polish(ui): add accessibility keyboard workflows and interactions` | PENDING | — |
+| 41 | M17 | `feat(analytics): add cross-tool security visualisations` | DONE | `633385b` |
+| 42 | M18 | `polish(ui): refine all security workspaces and responsive layouts` | DONE | `1cbee0a` |
+| 43 | M18 | `polish(ui): add accessibility keyboard workflows and interactions` | IN_PROGRESS | — |
 | 44 | M19 | `test: add comprehensive backend and frontend test coverage` | PENDING | — |
 | 45 | M19 | `security: harden APIs database uploads and scanning boundaries` | PENDING | — |
 | 46 | M19 | `perf: optimise background jobs database queries and Rust engines` | PENDING | — |
