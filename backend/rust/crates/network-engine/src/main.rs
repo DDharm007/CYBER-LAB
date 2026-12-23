@@ -1,13 +1,22 @@
+mod scanner;
+
 use std::env;
 use std::net::SocketAddr;
 
-use axum::{routing::get, Json, Router};
-use shared_core::models::HealthResponse;
+use axum::{
+    http::{HeaderMap, StatusCode},
+    routing::{get, post},
+    Json, Router,
+};
+use scanner::{run_tcp_scan, TcpScanRequest, TcpScanResponse};
+use shared_core::{models::HealthResponse, policy::TargetPolicy};
 use tracing::info;
 use tracing_subscriber::{fmt, EnvFilter};
 
 pub fn build_router() -> Router {
-    Router::new().route("/health", get(health_handler))
+    Router::new()
+        .route("/health", get(health_handler))
+        .route("/internal/scan/tcp", post(tcp_scan_handler))
 }
 
 async fn health_handler() -> Json<HealthResponse> {
@@ -16,6 +25,39 @@ async fn health_handler() -> Json<HealthResponse> {
         service: "cyber-lab-network-engine".to_string(),
         version: env!("CARGO_PKG_VERSION").to_string(),
     })
+}
+
+async fn tcp_scan_handler(
+    headers: HeaderMap,
+    Json(payload): Json<TcpScanRequest>,
+) -> Result<Json<TcpScanResponse>, (StatusCode, String)> {
+    if let Ok(expected) = env::var("RUST_INTERNAL_TOKEN") {
+        if !expected.is_empty() {
+            let supplied = headers
+                .get("x-internal-token")
+                .and_then(|v| v.to_str().ok())
+                .unwrap_or("");
+            if supplied != expected {
+                return Err((StatusCode::UNAUTHORIZED, "Invalid internal token".to_string()));
+            }
+        }
+    }
+
+    let policy = TargetPolicy::default();
+    for host in &payload.hosts {
+        policy
+            .validate_target(host, payload.authorization_confirmed)
+            .map_err(|err| (StatusCode::BAD_REQUEST, err.to_string()))?;
+    }
+
+    if payload.ports.is_empty() || payload.ports.len() > 1024 {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            "Ports must contain between 1 and 1024 entries".to_string(),
+        ));
+    }
+
+    Ok(Json(run_tcp_scan(payload).await))
 }
 
 #[tokio::main]
@@ -44,6 +86,7 @@ mod tests {
     use axum::body::Body;
     use axum::http::{Request, StatusCode};
     use http_body_util::BodyExt;
+    use tokio::net::TcpListener;
     use tower::ServiceExt;
 
     use super::*;
@@ -66,5 +109,61 @@ mod tests {
         let payload: HealthResponse = serde_json::from_slice(&bytes).unwrap();
         assert_eq!(payload.status, "online");
         assert_eq!(payload.service, "cyber-lab-network-engine");
+    }
+
+    #[tokio::test]
+    async fn tcp_scan_detects_real_ephemeral_listener() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let open_port = listener.local_addr().unwrap().port();
+
+        let body = serde_json::json!({
+            "hosts": ["127.0.0.1"],
+            "ports": [open_port],
+            "timeout_ms": 500,
+            "concurrency": 4,
+            "authorization_confirmed": true
+        });
+
+        let app = build_router();
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/internal/scan/tcp")
+                    .header("content-type", "application/json")
+                    .body(Body::from(body.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+
+        assert_eq!(response.status(), StatusCode::OK);
+        let bytes = response.into_body().collect().await.unwrap().to_bytes();
+        let parsed: TcpScanResponse = serde_json::from_slice(&bytes).unwrap();
+        assert_eq!(parsed.results.len(), 1);
+        assert_eq!(parsed.results[0].state, "open");
+        assert_eq!(parsed.results[0].port, open_port);
+    }
+
+    #[tokio::test]
+    async fn tcp_scan_rejects_public_and_unconfirmed_targets() {
+        let app = build_router();
+        let body = serde_json::json!({
+            "hosts": ["8.8.8.8"],
+            "ports": [80],
+            "authorization_confirmed": true
+        });
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/internal/scan/tcp")
+                    .header("content-type", "application/json")
+                    .body(Body::from(body.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::BAD_REQUEST);
     }
 }
