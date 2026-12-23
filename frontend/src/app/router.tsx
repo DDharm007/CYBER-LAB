@@ -9,6 +9,7 @@ import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPag
 import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
 import { PhishingDetectorPage } from '@/features/phishing-detector/PhishingDetectorPage';
 import { SiemPage } from '@/features/siem/SiemPage';
+import { VulnerabilityAssessmentPage } from '@/features/vulnerability-assessment/VulnerabilityAssessmentPage';
 import { AppShell } from '@/layouts/AppShell';
 import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
@@ -47,6 +48,8 @@ export const router = createBrowserRouter([
             <SiemPage />
           ) : tool.id === 'brute-force' ? (
             <BruteForcePage />
+          ) : tool.id === 'vulnerability-assessment' ? (
+            <VulnerabilityAssessmentPage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),

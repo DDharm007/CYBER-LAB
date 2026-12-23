@@ -29,10 +29,10 @@
 | 25 | M11 | `feat(siem): implement correlation and detection rules` | DONE | `dcef79d` |
 | 26 | M11 | `feat(siem): build monitoring dashboard and alert management` | DONE | `0815bfb` |
 | 27 | M12 | `feat(bruteforce): implement authentication log detection engine` | DONE | `2dfd433` |
-| 28 | M12 | `feat(bruteforce): add thresholds alerts and analysis interface` | IN_PROGRESS | — |
-| 29 | M13 | `feat(vulnerability): implement asset assessment framework` | PENDING | — |
-| 30 | M13 | `feat(vulnerability): integrate CVE intelligence and severity analysis` | PENDING | — |
-| 31 | M13 | `feat(vulnerability): add remediation recommendations and reports` | PENDING | — |
+| 28 | M12 | `feat(bruteforce): add thresholds alerts and analysis interface` | DONE | `5494919` |
+| 29 | M13 | `feat(vulnerability): implement asset assessment framework` | DONE | `29040f3` |
+| 30 | M13 | `feat(vulnerability): integrate CVE intelligence and severity analysis` | DONE | `93a9e24` |
+| 31 | M13 | `feat(vulnerability): add remediation recommendations and reports` | IN_PROGRESS | — |
 | 32 | M14 | `feat(portscan): implement configurable scanning engine` | PENDING | — |
 | 33 | M14 | `feat(portscan): add concurrency progress and detailed results` | PENDING | — |
 | 34 | M15 | `feat(incident): implement incident lifecycle and management` | PENDING | — |

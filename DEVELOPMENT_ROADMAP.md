@@ -14,7 +14,7 @@
 | 10 | File Integrity Monitor (Tool 05) | 22–23 | DONE | Streaming SHA-256 hashing, baseline CRUD, drift detection (new/modified/deleted), worker integration, tests | Rust `integrity.rs` + Python fallback + SIEM drift alert + UI workspace; commits 22–23 |
 | 11 | Mini SIEM (Tool 06) | 24–26 | DONE | Event ingestion API, normalized schema, correlation/detection rules, alert management, tests | Single/batch ingestion + 5 correlation rules (SIEM-001..005) + alert triage UI; commits 24–26 |
 | 12 | Brute-Force Detector (Tool 07) | 27–28 | DONE | Failed-login aggregation, sliding windows, thresholds, false-positive marking, alert integration, tests | Brute-force/spray/distributed sliding-window engine + allowlist + false-positive UI; commits 27–28 |
-| 13 | Vulnerability Assessment (Tool 08) | 29–31 | PENDING | Asset inventory, version/CVE matching (NVD integration + local DB), CVSS severity, remediation reports, tests | — |
+| 13 | Vulnerability Assessment (Tool 08) | 29–31 | DONE | Asset inventory, version/CVE matching (NVD integration + local DB), CVSS severity, remediation reports, tests | Offline CVE catalog + optional NVD v2.0 + confidence tiers + UI workspace; commits 29–31 |
 | 14 | Advanced Port Scanner (Tool 09) | 32–33 | PENDING | Configurable bounded concurrency, timeouts, cancellation, progress, detailed port results, exports, tests | — |
 | 15 | Incident Response (Tool 10) | 34–36 | PENDING | Incident lifecycle, evidence attachments, timeline, containment/remediation checklists, report generation, tests | — |
 | 16 | Cross-Tool Integration | 37–39 | PENDING | Shared event pipeline, unified findings/history, alert-to-incident escalation, common severity model, tests | — |
