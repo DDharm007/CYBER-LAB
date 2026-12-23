@@ -51,3 +51,11 @@ def test_tools_automatically_feed_siem_correlation(
     rule_ids = {a["rule_id"] for a in alerts}
     assert "SIEM-003" in rule_ids
     assert "SIEM-004" in rule_ids
+
+    unified = test_client.get("/api/v1/platform/findings", headers=hdr)
+    assert unified.status_code == 200
+    assert len(unified.json()) >= 2
+
+    activity = test_client.get("/api/v1/platform/activity", headers=hdr)
+    assert activity.status_code == 200
+    assert len(activity.json()) >= 2
