@@ -32,6 +32,7 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080"
     allowed_scan_cidrs: str = "127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    fim_allowed_roots: str = ""
     max_upload_bytes: int = Field(default=10_485_760, ge=1024)
     rate_limit_auth_per_min: int = Field(default=20, ge=1)
 
@@ -44,6 +45,10 @@ class Settings(BaseSettings):
     @property
     def allowed_cidr_list(self) -> list[str]:
         return [cidr.strip() for cidr in self.allowed_scan_cidrs.split(",") if cidr.strip()]
+
+    @property
+    def fim_allowed_root_list(self) -> list[str]:
+        return [root.strip() for root in self.fim_allowed_roots.split(",") if root.strip()]
 
     @model_validator(mode="after")
     def validate_secret_key(self) -> "Settings":
