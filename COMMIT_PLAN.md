@@ -15,9 +15,9 @@
 | 11 | M05 | `feat(dashboard): integrate analytics activity and tool status` | DONE | `385a536` |
 | 12 | M06 | `feat(network): implement target validation and host discovery` | DONE | `9542ad5` |
 | 13 | M06 | `feat(network): implement port and service scanning engine` | DONE | `86c5d3a` |
-| 14 | M06 | `feat(network): integrate scanner workspace history and reports` | IN_PROGRESS | — |
-| 15 | M07 | `feat(password): implement password strength analysis engine` | PENDING | — |
-| 16 | M07 | `feat(password): build advanced password analyzer interface` | PENDING | — |
+| 14 | M06 | `feat(network): integrate scanner workspace history and reports` | DONE | `27f30cd` |
+| 15 | M07 | `feat(password): implement password strength analysis engine` | DONE | `ff9dbb0` |
+| 16 | M07 | `feat(password): build advanced password analyzer interface` | IN_PROGRESS | — |
 | 17 | M08 | `feat(phishing): implement URL and domain analysis` | PENDING | — |
 | 18 | M08 | `feat(phishing): add secure email and threat indicators analysis` | PENDING | — |
 | 19 | M08 | `feat(phishing): integrate risk scoring and investigation interface` | PENDING | — |

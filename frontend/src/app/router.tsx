@@ -3,6 +3,7 @@ import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
+import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
 import { AppShell } from '@/layouts/AppShell';
 import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
@@ -29,6 +30,8 @@ export const router = createBrowserRouter([
         element:
           tool.id === 'network-scanner' ? (
             <NetworkScannerPage />
+          ) : tool.id === 'password-analyzer' ? (
+            <PasswordAnalyzerPage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),

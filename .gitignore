@@ -31,7 +31,7 @@ target/
 *.db-wal
 *.sqlite
 *.sqlite3
-data/
+/data/
 
 # Environment & secrets
 .env
