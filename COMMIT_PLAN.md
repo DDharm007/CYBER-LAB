@@ -1,0 +1,54 @@
+# CYBER//LAB — Commit Plan (50 Sequential Commits)
+
+| # | Milestone | Commit Message | Status | SHA |
+|---|---|---|---|---|
+| 01 | M01 | `chore: initialize cyber lab monorepo architecture` | IN_PROGRESS | — |
+| 02 | M01 | `chore: configure frontend backend and rust workspaces` | PENDING | — |
+| 03 | M01 | `chore: add docker development environment and engineering standards` | PENDING | — |
+| 04 | M02 | `feat(ui): implement cyber lab design system and components` | PENDING | — |
+| 05 | M02 | `feat(ui): build responsive application shell and navigation` | PENDING | — |
+| 06 | M03 | `feat(auth): implement authentication and protected routes` | PENDING | — |
+| 07 | M03 | `feat(auth): add roles permissions sessions and audit logging` | PENDING | — |
+| 08 | M04 | `feat(db): configure postgres sqlalchemy and alembic` | PENDING | — |
+| 09 | M04 | `feat(db): implement core data models and repository services` | PENDING | — |
+| 10 | M05 | `feat(dashboard): implement live security overview` | PENDING | — |
+| 11 | M05 | `feat(dashboard): integrate analytics activity and tool status` | PENDING | — |
+| 12 | M06 | `feat(network): implement target validation and host discovery` | PENDING | — |
+| 13 | M06 | `feat(network): implement port and service scanning engine` | PENDING | — |
+| 14 | M06 | `feat(network): integrate scanner workspace history and reports` | PENDING | — |
+| 15 | M07 | `feat(password): implement password strength analysis engine` | PENDING | — |
+| 16 | M07 | `feat(password): build advanced password analyzer interface` | PENDING | — |
+| 17 | M08 | `feat(phishing): implement URL and domain analysis` | PENDING | — |
+| 18 | M08 | `feat(phishing): add secure email and threat indicators analysis` | PENDING | — |
+| 19 | M08 | `feat(phishing): integrate risk scoring and investigation interface` | PENDING | — |
+| 20 | M09 | `feat(logs): implement log ingestion and parsing engine` | PENDING | — |
+| 21 | M09 | `feat(logs): add detection timeline filtering and reporting` | PENDING | — |
+| 22 | M10 | `feat(integrity): implement hashing and baseline engine` | PENDING | — |
+| 23 | M10 | `feat(integrity): add file change tracking and monitoring interface` | PENDING | — |
+| 24 | M11 | `feat(siem): implement security event ingestion pipeline` | PENDING | — |
+| 25 | M11 | `feat(siem): implement correlation and detection rules` | PENDING | — |
+| 26 | M11 | `feat(siem): build monitoring dashboard and alert management` | PENDING | — |
+| 27 | M12 | `feat(bruteforce): implement authentication log detection engine` | PENDING | — |
+| 28 | M12 | `feat(bruteforce): add thresholds alerts and analysis interface` | PENDING | — |
+| 29 | M13 | `feat(vulnerability): implement asset assessment framework` | PENDING | — |
+| 30 | M13 | `feat(vulnerability): integrate CVE intelligence and severity analysis` | PENDING | — |
+| 31 | M13 | `feat(vulnerability): add remediation recommendations and reports` | PENDING | — |
+| 32 | M14 | `feat(portscan): implement configurable scanning engine` | PENDING | — |
+| 33 | M14 | `feat(portscan): add concurrency progress and detailed results` | PENDING | — |
+| 34 | M15 | `feat(incident): implement incident lifecycle and management` | PENDING | — |
+| 35 | M15 | `feat(incident): add evidence handling and investigation timeline` | PENDING | — |
+| 36 | M15 | `feat(incident): add remediation workflow and reporting` | PENDING | — |
+| 37 | M16 | `feat(integration): connect tool event pipelines` | PENDING | — |
+| 38 | M16 | `feat(integration): implement unified findings and history` | PENDING | — |
+| 39 | M16 | `feat(integration): connect security events to incident response` | PENDING | — |
+| 40 | M17 | `feat(reports): implement export and report generation` | PENDING | — |
+| 41 | M17 | `feat(analytics): add cross-tool security visualisations` | PENDING | — |
+| 42 | M18 | `polish(ui): refine all security workspaces and responsive layouts` | PENDING | — |
+| 43 | M18 | `polish(ui): add accessibility keyboard workflows and interactions` | PENDING | — |
+| 44 | M19 | `test: add comprehensive backend and frontend test coverage` | PENDING | — |
+| 45 | M19 | `security: harden APIs database uploads and scanning boundaries` | PENDING | — |
+| 46 | M19 | `perf: optimise background jobs database queries and Rust engines` | PENDING | — |
+| 47 | M20 | `docs: complete architecture API and tool documentation` | PENDING | — |
+| 48 | M20 | `chore(deploy): configure production deployment and CI pipelines` | PENDING | — |
+| 49 | M20 | `test: complete end-to-end validation and release readiness` | PENDING | — |
+| 50 | M20 | `release: publish CYBER LAB v1.0.0` | PENDING | — |
