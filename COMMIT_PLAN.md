@@ -24,10 +24,10 @@
 | 20 | M09 | `feat(logs): implement log ingestion and parsing engine` | DONE | `4e7630e` |
 | 21 | M09 | `feat(logs): add detection timeline filtering and reporting` | DONE | `6a61cf7` |
 | 22 | M10 | `feat(integrity): implement hashing and baseline engine` | DONE | `7690a54` |
-| 23 | M10 | `feat(integrity): add file change tracking and monitoring interface` | IN_PROGRESS | — |
-| 24 | M11 | `feat(siem): implement security event ingestion pipeline` | PENDING | — |
-| 25 | M11 | `feat(siem): implement correlation and detection rules` | PENDING | — |
-| 26 | M11 | `feat(siem): build monitoring dashboard and alert management` | PENDING | — |
+| 23 | M10 | `feat(integrity): add file change tracking and monitoring interface` | DONE | `d909706` |
+| 24 | M11 | `feat(siem): implement security event ingestion pipeline` | DONE | `bf4e60b` |
+| 25 | M11 | `feat(siem): implement correlation and detection rules` | DONE | `dcef79d` |
+| 26 | M11 | `feat(siem): build monitoring dashboard and alert management` | IN_PROGRESS | — |
 | 27 | M12 | `feat(bruteforce): implement authentication log detection engine` | PENDING | — |
 | 28 | M12 | `feat(bruteforce): add thresholds alerts and analysis interface` | PENDING | — |
 | 29 | M13 | `feat(vulnerability): implement asset assessment framework` | PENDING | — |

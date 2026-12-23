@@ -7,6 +7,7 @@ import { LogAnalyzerPage } from '@/features/log-analyzer/LogAnalyzerPage';
 import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
 import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
 import { PhishingDetectorPage } from '@/features/phishing-detector/PhishingDetectorPage';
+import { SiemPage } from '@/features/siem/SiemPage';
 import { AppShell } from '@/layouts/AppShell';
 import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
@@ -41,6 +42,8 @@ export const router = createBrowserRouter([
             <LogAnalyzerPage />
           ) : tool.id === 'file-integrity' ? (
             <FileIntegrityPage />
+          ) : tool.id === 'mini-siem' ? (
+            <SiemPage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),
