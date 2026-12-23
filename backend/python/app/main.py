@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import models as _models  # noqa: F401
 from app.api.v1.admin import router as admin_router
 from app.api.v1.auth import router as auth_router
+from app.api.v1.brute_force import router as brute_force_router
 from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.file_integrity import router as file_integrity_router
 from app.api.v1.health import router as health_router
@@ -102,6 +103,7 @@ def create_app() -> FastAPI:
     app.include_router(log_analyzer_router, prefix="/api/v1")
     app.include_router(file_integrity_router, prefix="/api/v1")
     app.include_router(siem_router, prefix="/api/v1")
+    app.include_router(brute_force_router, prefix="/api/v1")
     return app
 
 
