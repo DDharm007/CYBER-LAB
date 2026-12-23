@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8B7CFF"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#36C991"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5A8DEE"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="560" fill="#090A0E" rx="10"/>
+  <rect x="16" y="16" width="1088" height="528" fill="none" stroke="#272A35" stroke-width="1" rx="8"/>
+
+  <!-- Header -->
+  <text x="44" y="54" fill="#8B7CFF" font-size="11" font-family="ui-monospace, monospace" letter-spacing="2">CYBER//LAB v1.0.0 — SYSTEM ARCHITECTURE</text>
+  <text x="44" y="78" fill="#F1F2F6" font-size="20" font-weight="600">Container-Native Multi-Engine Security Platform</text>
+
+  <!-- Browser / Client -->
+  <rect x="44" y="114" width="230" height="168" rx="6" fill="#101219" stroke="#8B7CFF" stroke-width="1.5"/>
+  <text x="64" y="142" fill="#8B7CFF" font-size="10" font-family="ui-monospace, monospace">CLIENT LAYER</text>
+  <text x="64" y="166" fill="#F1F2F6" font-size="15" font-weight="600">React 18 + TypeScript</text>
+  <text x="64" y="188" fill="#9297A5" font-size="12">Vite 6 · Tailwind CSS 3</text>
+  <text x="64" y="208" fill="#9297A5" font-size="12">TanStack Query · Zustand</text>
+  <text x="64" y="228" fill="#9297A5" font-size="12">Zod · Recharts · React Router 7</text>
+  <text x="64" y="258" fill="#36C991" font-size="11" font-family="ui-monospace, monospace">10 Lazy-Loaded Workspaces</text>
+
+  <!-- Nginx -->
+  <rect x="334" y="138" width="180" height="120" rx="6" fill="#101219" stroke="#272A35" stroke-width="1.5"/>
+  <text x="354" y="166" fill="#5A8DEE" font-size="10" font-family="ui-monospace, monospace">EDGE PROXY</text>
+  <text x="354" y="190" fill="#F1F2F6" font-size="15" font-weight="600">Nginx Container</text>
+  <text x="354" y="212" fill="#9297A5" font-size="12">Serves static SPA bundle</text>
+  <text x="354" y="232" fill="#9297A5" font-size="12">Proxies /api/* -&gt; :8000</text>
+
+  <!-- FastAPI -->
+  <rect x="574" y="106" width="258" height="210" rx="6" fill="#171A24" stroke="#8B7CFF" stroke-width="1.5"/>
+  <text x="594" y="134" fill="#8B7CFF" font-size="10" font-family="ui-monospace, monospace">API &amp; ORCHESTRATION</text>
+  <text x="594" y="158" fill="#F1F2F6" font-size="16" font-weight="600">Python 3.12 · FastAPI</text>
+  <text x="594" y="182" fill="#9297A5" font-size="12">Argon2id + JWT · RBAC · Audit</text>
+  <text x="594" y="202" fill="#9297A5" font-size="12">CSP · Permissions-Policy · 413 Guard</text>
+  <text x="594" y="222" fill="#9297A5" font-size="12">SQLAlchemy 2 · Alembic · Pydantic v2</text>
+  <text x="594" y="248" fill="#F1F2F6" font-size="11" font-family="ui-monospace, monospace">12 Security &amp; Analytical Engines</text>
+  <text x="594" y="268" fill="#9297A5" font-size="11">SIEM Correlation (SIEM-001..005)</text>
+  <text x="594" y="288" fill="#9297A5" font-size="11">PDF 1.4 / JSON / CSV / MD Reports</text>
+
+  <!-- External NVD -->
+  <rect x="892" y="118" width="184" height="100" rx="6" fill="#101219" stroke="#E6AD58" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="910" y="144" fill="#E6AD58" font-size="10" font-family="ui-monospace, monospace">OPTIONAL INTEL</text>
+  <text x="910" y="168" fill="#F1F2F6" font-size="14" font-weight="600">NVD API v2.0</text>
+  <text x="910" y="190" fill="#9297A5" font-size="11">Offline 18-CVE catalog</text>
+  <text x="910" y="205" fill="#9297A5" font-size="11">fallback when unset</text>
+
+  <!-- Internal Network Boundary -->
+  <rect x="44" y="346" width="1032" height="170" rx="8" fill="#0D0F15" stroke="#272A35" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="64" y="370" fill="#9297A5" font-size="10" font-family="ui-monospace, monospace" letter-spacing="1.5">INTERNAL DOCKER NETWORK (NO PUBLIC PORTS)</text>
+
+  <!-- PostgreSQL -->
+  <rect x="334" y="388" width="286" height="110" rx="6" fill="#101219" stroke="#36C991" stroke-width="1.5"/>
+  <text x="354" y="416" fill="#36C991" font-size="10" font-family="ui-monospace, monospace">PERSISTENT STORAGE</text>
+  <text x="354" y="440" fill="#F1F2F6" font-size="15" font-weight="600">PostgreSQL 16 (SQLite dev)</text>
+  <text x="354" y="462" fill="#9297A5" font-size="12">15 Relational Tables · UUID PKs · JSONB</text>
+  <text x="354" y="482" fill="#9297A5" font-size="11">Alembic Migrations · Persistent Volume</text>
+
+  <!-- Rust Worker -->
+  <rect x="684" y="388" width="360" height="110" rx="6" fill="#101219" stroke="#5A8DEE" stroke-width="1.5"/>
+  <text x="704" y="416" fill="#5A8DEE" font-size="10" font-family="ui-monospace, monospace">RUST WORKER SERVICE (:8090)</text>
+  <text x="704" y="440" fill="#F1F2F6" font-size="15" font-weight="600">network-engine · shared-core</text>
+  <text x="704" y="462" fill="#9297A5" font-size="12">Tokio + Axum 0.8 · X-Internal-Token</text>
+  <text x="704" y="482" fill="#9297A5" font-size="11">CIDR Policy · Bounded TCP Scan · Streaming SHA-256</text>
+
+  <!-- Security Boundary Box -->
+  <rect x="68" y="388" width="224" height="110" rx="6" fill="#101219" stroke="#F06A72" stroke-width="1.2"/>
+  <text x="86" y="416" fill="#F06A72" font-size="10" font-family="ui-monospace, monospace">DEFENSIVE GUARDRAILS</text>
+  <text x="86" y="438" fill="#F1F2F6" font-size="12">Authorised CIDR Allowlist</text>
+  <text x="86" y="456" fill="#9297A5" font-size="11">Cloud Metadata Blocklist</text>
+  <text x="86" y="474" fill="#9297A5" font-size="11">SSRF &amp; Path-Traversal Guard</text>
+  <text x="86" y="490" fill="#9297A5" font-size="11">In-Memory Password Analysis</text>
+
+  <!-- Arrows -->
+  <line x1="274" y1="198" x2="328" y2="198" stroke="#8B7CFF" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+  <text x="278" y="188" fill="#9297A5" font-size="10" font-family="ui-monospace, monospace">HTTPS</text>
+
+  <line x1="514" y1="198" x2="568" y2="198" stroke="#8B7CFF" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+  <text x="519" y="188" fill="#9297A5" font-size="10" font-family="ui-monospace, monospace">/api/v1</text>
+
+  <line x1="832" y1="168" x2="886" y2="168" stroke="#E6AD58" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-blue)"/>
+  <text x="838" y="158" fill="#9297A5" font-size="10" font-family="ui-monospace, monospace">opt.</text>
+
+  <path d="M 650 316 L 650 338 L 478 338 L 478 382" fill="none" stroke="#36C991" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="512" y="332" fill="#36C991" font-size="10" font-family="ui-monospace, monospace">SQLAlchemy 2</text>
+
+  <path d="M 758 316 L 758 338 L 864 338 L 864 382" fill="none" stroke="#5A8DEE" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="772" y="332" fill="#5A8DEE" font-size="10" font-family="ui-monospace, monospace">X-Internal-Token</text>
+</svg>

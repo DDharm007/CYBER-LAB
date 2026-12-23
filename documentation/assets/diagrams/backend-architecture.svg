@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8B7CFF"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5A8DEE"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#36C991"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="500" fill="#090A0E" rx="10"/>
+  <rect x="16" y="16" width="1048" height="468" fill="none" stroke="#272A35" stroke-width="1" rx="8"/>
+
+  <text x="44" y="52" fill="#8B7CFF" font-size="11" font-family="ui-monospace, monospace" letter-spacing="2">CYBER//LAB — BACKEND ARCHITECTURE</text>
+  <text x="44" y="76" fill="#F1F2F6" font-size="19" font-weight="600">FastAPI Service Layer + Rust High-Concurrency Worker</text>
+
+  <!-- Middleware -->
+  <rect x="44" y="110" width="196" height="230" rx="6" fill="#101219" stroke="#F06A72" stroke-width="1.4"/>
+  <text x="62" y="136" fill="#F06A72" font-size="10" font-family="ui-monospace, monospace">MIDDLEWARE</text>
+  <text x="62" y="162" fill="#F1F2F6" font-size="12">X-Request-ID</text>
+  <text x="62" y="186" fill="#F1F2F6" font-size="12">Content-Length 413</text>
+  <text x="62" y="210" fill="#F1F2F6" font-size="12">CORS Allowlist</text>
+  <text x="62" y="234" fill="#F1F2F6" font-size="12">CSP &amp; Frame-Options</text>
+  <text x="62" y="258" fill="#F1F2F6" font-size="12">no-store (Auth/PW)</text>
+  <text x="62" y="282" fill="#F1F2F6" font-size="12">JSON Error Envelope</text>
+  <text x="62" y="306" fill="#9297A5" font-size="11">Structured Redacted Logs</text>
+
+  <!-- API Routers -->
+  <rect x="282" y="110" width="218" height="230" rx="6" fill="#101219" stroke="#8B7CFF" stroke-width="1.4"/>
+  <text x="300" y="136" fill="#8B7CFF" font-size="10" font-family="ui-monospace, monospace">API ROUTERS (api/v1/)</text>
+  <text x="300" y="162" fill="#F1F2F6" font-size="12">auth · admin · health</text>
+  <text x="300" y="184" fill="#F1F2F6" font-size="12">dashboard · platform</text>
+  <text x="300" y="206" fill="#F1F2F6" font-size="12">reports (PDF/JSON/CSV/MD)</text>
+  <text x="300" y="232" fill="#9297A5" font-size="11">/tools/network-scanner</text>
+  <text x="300" y="250" fill="#9297A5" font-size="11">/tools/password-analyzer</text>
+  <text x="300" y="268" fill="#9297A5" font-size="11">/tools/phishing-detector</text>
+  <text x="300" y="286" fill="#9297A5" font-size="11">/tools/log-analyzer · siem</text>
+  <text x="300" y="304" fill="#9297A5" font-size="11">/tools/file-integrity · brute-force</text>
+  <text x="300" y="322" fill="#9297A5" font-size="11">/tools/vulnerabilities · port-scanner · incidents</text>
+
+  <!-- Services & Engines -->
+  <rect x="542" y="110" width="254" height="230" rx="6" fill="#171A24" stroke="#8B7CFF" stroke-width="1.4"/>
+  <text x="560" y="136" fill="#8B7CFF" font-size="10" font-family="ui-monospace, monospace">ENGINES &amp; SERVICES</text>
+  <text x="560" y="160" fill="#F1F2F6" font-size="12">target_policy · ssrf_guard</text>
+  <text x="560" y="180" fill="#F1F2F6" font-size="12">network_scanner · python_port_scanner</text>
+  <text x="560" y="200" fill="#F1F2F6" font-size="12">password_analyzer (in-memory)</text>
+  <text x="560" y="220" fill="#F1F2F6" font-size="12">phishing_url · phishing_email</text>
+  <text x="560" y="240" fill="#F1F2F6" font-size="12">log_analyzer · brute_force</text>
+  <text x="560" y="260" fill="#F1F2F6" font-size="12">file_integrity (SHA-256)</text>
+  <text x="560" y="280" fill="#F1F2F6" font-size="12">siem_correlation (001–005)</text>
+  <text x="560" y="300" fill="#F1F2F6" font-size="12">vuln_assessor · vuln_database</text>
+  <text x="560" y="320" fill="#36C991" font-size="12">report_generator (pure PDF 1.4)</text>
+
+  <!-- Data & Integrations -->
+  <rect x="838" y="110" width="198" height="106" rx="6" fill="#101219" stroke="#36C991" stroke-width="1.4"/>
+  <text x="856" y="136" fill="#36C991" font-size="10" font-family="ui-monospace, monospace">REPOSITORIES</text>
+  <text x="856" y="158" fill="#F1F2F6" font-size="12">SQLAlchemy 2 ORM</text>
+  <text x="856" y="178" fill="#9297A5" font-size="11">User · Scan · SIEM</text>
+  <text x="856" y="196" fill="#9297A5" font-size="11">Platform · Incident</text>
+
+  <rect x="838" y="234" width="198" height="106" rx="6" fill="#101219" stroke="#5A8DEE" stroke-width="1.4"/>
+  <text x="856" y="260" fill="#5A8DEE" font-size="10" font-family="ui-monospace, monospace">INTEGRATIONS</text>
+  <text x="856" y="282" fill="#F1F2F6" font-size="12">rust_client.py</text>
+  <text x="856" y="302" fill="#9297A5" font-size="11">nvd_client.py (opt.)</text>
+  <text x="856" y="320" fill="#9297A5" font-size="11">httpx async client</text>
+
+  <!-- Bottom Row: Rust Engine -->
+  <rect x="44" y="372" width="992" height="86" rx="6" fill="#101219" stroke="#5A8DEE" stroke-width="1.5"/>
+  <text x="64" y="398" fill="#5A8DEE" font-size="10" font-family="ui-monospace, monospace">RUST WORKSPACE (backend/rust/) — TOKIO + AXUM 0.8 · RELEASE LTO</text>
+  <text x="64" y="422" fill="#F1F2F6" font-size="13" font-weight="600">shared-core:</text>
+  <text x="160" y="422" fill="#9297A5" font-size="12">CIDR allowlist validation, cloud-metadata blocklist, streaming 64 KB SHA-256 hashing</text>
+  <text x="64" y="442" fill="#F1F2F6" font-size="13" font-weight="600">network-engine:</text>
+  <text x="184" y="442" fill="#9297A5" font-size="12">GET /health · POST /internal/scan/tcp · POST /internal/integrity/hash (X-Internal-Token protected)</text>
+
+  <!-- Arrows -->
+  <line x1="240" y1="225" x2="276" y2="225" stroke="#8B7CFF" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <line x1="500" y1="225" x2="536" y2="225" stroke="#8B7CFF" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <line x1="796" y1="164" x2="832" y2="164" stroke="#36C991" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <line x1="796" y1="286" x2="832" y2="286" stroke="#5A8DEE" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <line x1="937" y1="340" x2="937" y2="366" stroke="#5A8DEE" stroke-width="1.8" marker-end="url(#arr-b)"/>
+</svg>
