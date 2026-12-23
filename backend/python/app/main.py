@@ -1,19 +1,35 @@
 import logging
 import time
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
+from app import models as _models  # noqa: F401
 from app.api.v1.admin import router as admin_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.health import router as health_router
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
+from app.database.base import Base
+from app.database.seed import seed_defaults
+from app.database.session import get_engine, get_session_factory
 
 logger = logging.getLogger("cyberlab.api")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    engine = get_engine()
+    if settings.app_env != "production" and engine.dialect.name == "sqlite":
+        Base.metadata.create_all(bind=engine)
+        with get_session_factory()() as db:
+            seed_defaults(db)
+    yield
 
 
 def create_app() -> FastAPI:
@@ -26,6 +42,7 @@ def create_app() -> FastAPI:
         description="Defensive cybersecurity intelligence and security analysis platform API.",
         docs_url="/api/docs" if settings.app_env != "production" else None,
         redoc_url=None,
+        lifespan=lifespan,
     )
 
     app.add_middleware(

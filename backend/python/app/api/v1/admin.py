@@ -8,7 +8,7 @@ from app.api.v1.auth import get_audit_service, get_auth_store
 from app.core.rbac import require_roles
 from app.schemas.auth import RoleName, UserPublic
 from app.services.audit_service import AuditService
-from app.services.auth_service import InMemoryAuthStore, UserRecord, to_public_user
+from app.services.auth_service import SqlAlchemyAuthStore, UserRecord, to_public_user
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -32,7 +32,7 @@ class AuditLogPublic(BaseModel):
 @router.get("/users", response_model=list[UserPublic])
 def list_users(
     _admin: UserRecord = Depends(require_roles("admin")),
-    store: InMemoryAuthStore = Depends(get_auth_store),
+    store: SqlAlchemyAuthStore = Depends(get_auth_store),
 ) -> list[UserPublic]:
     return [to_public_user(u) for u in store.list_users()]
 
@@ -43,7 +43,7 @@ def update_user_role(
     payload: UpdateRoleRequest,
     request: Request,
     admin: UserRecord = Depends(require_roles("admin")),
-    store: InMemoryAuthStore = Depends(get_auth_store),
+    store: SqlAlchemyAuthStore = Depends(get_auth_store),
     audit: AuditService = Depends(get_audit_service),
 ) -> UserPublic:
     target = store.get_user_by_id(user_id)
@@ -53,16 +53,14 @@ def update_user_role(
             detail={"code": "USER_NOT_FOUND", "message": "User not found"},
         )
 
-    if target.role == "admin" and payload.role != "admin":
-        admin_count = sum(1 for u in store.list_users() if u.role == "admin" and u.is_active)
-        if admin_count <= 1:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail={
-                    "code": "LAST_ADMIN",
-                    "message": "Cannot demote the last active administrator",
-                },
-            )
+    if target.role == "admin" and payload.role != "admin" and store.count_active_admins() <= 1:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "code": "LAST_ADMIN",
+                "message": "Cannot demote the last active administrator",
+            },
+        )
 
     previous_role = target.role
     updated = store.update_user_role(user_id, payload.role)

@@ -1,9 +1,12 @@
-import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
 
+from sqlalchemy.orm import Session
+
 from app.core.logging import redact_value
+from app.models.auth import AuditLog
+from app.repositories.user_repository import AuditRepository
 
 
 @dataclass
@@ -26,15 +29,48 @@ def sanitize_metadata(metadata: dict[str, Any] | None) -> dict[str, Any]:
     return {str(k): redact_value(str(k), v) for k, v in metadata.items()}
 
 
-class InMemoryAuditStore:
-    """Temporary pre-DB audit store replaced by SQLAlchemy repositories in Milestone 04."""
+def _map_audit(entry: AuditLog) -> AuditLogRecord:
+    return AuditLogRecord(
+        id=str(entry.id),
+        action=entry.action,
+        status=entry.status,
+        user_id=str(entry.user_id) if entry.user_id else None,
+        resource_type=entry.resource_type,
+        resource_id=entry.resource_id,
+        ip_address=entry.ip_address,
+        user_agent=entry.user_agent,
+        metadata=entry.details or {},
+        created_at=entry.created_at,
+    )
 
-    def __init__(self) -> None:
-        self._entries: list[AuditLogRecord] = []
 
-    def add(self, entry: AuditLogRecord) -> AuditLogRecord:
-        self._entries.append(entry)
-        return entry
+class SqlAlchemyAuditStore:
+    def __init__(self, db: Session) -> None:
+        self.repo = AuditRepository(db)
+
+    def add(
+        self,
+        *,
+        action: str,
+        status: str,
+        user_id: str | None = None,
+        resource_type: str | None = None,
+        resource_id: str | None = None,
+        ip_address: str | None = None,
+        user_agent: str | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> AuditLogRecord:
+        entry = self.repo.add(
+            action=action,
+            status=status,
+            user_id=user_id,
+            resource_type=resource_type,
+            resource_id=resource_id,
+            ip_address=ip_address,
+            user_agent=user_agent,
+            details=metadata or {},
+        )
+        return _map_audit(entry)
 
     def list_entries(
         self,
@@ -44,21 +80,19 @@ class InMemoryAuditStore:
         user_id: str | None = None,
         limit: int = 100,
     ) -> list[AuditLogRecord]:
-        results = self._entries
-        if action:
-            results = [e for e in results if e.action == action]
-        if status:
-            results = [e for e in results if e.status == status]
-        if user_id:
-            results = [e for e in results if e.user_id == user_id]
-        return list(reversed(results))[:limit]
-
-    def reset(self) -> None:
-        self._entries.clear()
+        return [
+            _map_audit(e)
+            for e in self.repo.list_entries(
+                action=action,
+                status=status,
+                user_id=user_id,
+                limit=limit,
+            )
+        ]
 
 
 class AuditService:
-    def __init__(self, store: InMemoryAuditStore) -> None:
+    def __init__(self, store: SqlAlchemyAuditStore) -> None:
         self.store = store
 
     def record(
@@ -73,15 +107,13 @@ class AuditService:
         user_agent: str | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> AuditLogRecord:
-        entry = AuditLogRecord(
-            id=str(uuid.uuid4()),
+        return self.store.add(
             action=action,
             status=status,
             user_id=user_id,
             resource_type=resource_type,
             resource_id=resource_id,
             ip_address=ip_address,
-            user_agent=user_agent[:255] if user_agent else None,
+            user_agent=user_agent,
             metadata=sanitize_metadata(metadata),
         )
-        return self.store.add(entry)

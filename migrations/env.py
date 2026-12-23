@@ -13,6 +13,7 @@ if _backend_dir.exists() and str(_backend_dir) not in sys.path:
 elif str(_repo_root) not in sys.path:
     sys.path.insert(0, str(_repo_root))
 
+from app import models as _models  # noqa: E402, F401
 from app.core.config import get_settings  # noqa: E402
 from app.database.base import Base  # noqa: E402
 

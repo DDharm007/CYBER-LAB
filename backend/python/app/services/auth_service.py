@@ -1,9 +1,9 @@
 import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import Protocol
 
 from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.core.security import (
@@ -13,9 +13,10 @@ from app.core.security import (
     validate_password_policy,
     verify_password,
 )
+from app.models.auth import User, UserSession
+from app.repositories.user_repository import UserRepository
 from app.schemas.auth import AuthResponse, RoleName, TokenPair, UserPublic
 
-# Baseline permission mapping; expanded in RBAC module (Commit 07).
 DEFAULT_ROLE_PERMISSIONS: dict[RoleName, list[str]] = {
     "admin": [
         "dashboard:read",
@@ -77,91 +78,29 @@ class SessionRecord:
     revoked_at: datetime | None = None
 
 
-class AuthStore(Protocol):
-    def count_users(self) -> int: ...
-    def get_user_by_email(self, email: str) -> UserRecord | None: ...
-    def get_user_by_username(self, username: str) -> UserRecord | None: ...
-    def get_user_by_id(self, user_id: str) -> UserRecord | None: ...
-    def list_users(self) -> list[UserRecord]: ...
-    def create_user(self, record: UserRecord) -> UserRecord: ...
-    def update_user_role(self, user_id: str, role: RoleName) -> UserRecord | None: ...
-    def create_session(self, record: SessionRecord) -> SessionRecord: ...
-    def get_session_by_jti(self, jti: str) -> SessionRecord | None: ...
-    def get_session_by_id(self, session_id: str) -> SessionRecord | None: ...
-    def list_sessions_for_user(self, user_id: str) -> list[SessionRecord]: ...
-    def revoke_session(self, session_id: str) -> SessionRecord | None: ...
-    def rotate_session_jti(
-        self, session_id: str, new_jti: str, expires_at: datetime
-    ) -> SessionRecord | None: ...
+def _map_user(user: User) -> UserRecord:
+    return UserRecord(
+        id=str(user.id),
+        email=user.email,
+        username=user.username,
+        password_hash=user.password_hash,
+        role=user.role_rel.name,  # type: ignore[arg-type]
+        is_active=user.is_active,
+        created_at=user.created_at,
+    )
 
 
-class InMemoryAuthStore:
-    """Temporary pre-DB AuthStore replaced by SQLAlchemy repositories in Milestone 04."""
-
-    def __init__(self) -> None:
-        self._users: dict[str, UserRecord] = {}
-        self._sessions: dict[str, SessionRecord] = {}
-
-    def count_users(self) -> int:
-        return len(self._users)
-
-    def get_user_by_email(self, email: str) -> UserRecord | None:
-        lowered = email.lower()
-        return next((u for u in self._users.values() if u.email.lower() == lowered), None)
-
-    def get_user_by_username(self, username: str) -> UserRecord | None:
-        lowered = username.lower()
-        return next((u for u in self._users.values() if u.username.lower() == lowered), None)
-
-    def get_user_by_id(self, user_id: str) -> UserRecord | None:
-        return self._users.get(user_id)
-
-    def list_users(self) -> list[UserRecord]:
-        return list(self._users.values())
-
-    def create_user(self, record: UserRecord) -> UserRecord:
-        self._users[record.id] = record
-        return record
-
-    def update_user_role(self, user_id: str, role: RoleName) -> UserRecord | None:
-        user = self._users.get(user_id)
-        if not user:
-            return None
-        user.role = role
-        return user
-
-    def create_session(self, record: SessionRecord) -> SessionRecord:
-        self._sessions[record.id] = record
-        return record
-
-    def get_session_by_jti(self, jti: str) -> SessionRecord | None:
-        return next((s for s in self._sessions.values() if s.refresh_jti == jti), None)
-
-    def get_session_by_id(self, session_id: str) -> SessionRecord | None:
-        return self._sessions.get(session_id)
-
-    def list_sessions_for_user(self, user_id: str) -> list[SessionRecord]:
-        return [s for s in self._sessions.values() if s.user_id == user_id]
-
-    def revoke_session(self, session_id: str) -> SessionRecord | None:
-        session = self._sessions.get(session_id)
-        if session and session.revoked_at is None:
-            session.revoked_at = datetime.now(UTC)
-        return session
-
-    def rotate_session_jti(
-        self, session_id: str, new_jti: str, expires_at: datetime
-    ) -> SessionRecord | None:
-        session = self._sessions.get(session_id)
-        if not session or session.revoked_at is not None:
-            return None
-        session.refresh_jti = new_jti
-        session.expires_at = expires_at
-        return session
-
-    def reset(self) -> None:
-        self._users.clear()
-        self._sessions.clear()
+def _map_session(session: UserSession) -> SessionRecord:
+    return SessionRecord(
+        id=str(session.id),
+        user_id=str(session.user_id),
+        refresh_jti=session.refresh_jti,
+        ip_address=session.ip_address,
+        user_agent=session.user_agent,
+        expires_at=session.expires_at,
+        created_at=session.created_at,
+        revoked_at=session.revoked_at,
+    )
 
 
 def to_public_user(user: UserRecord) -> UserPublic:
@@ -176,8 +115,95 @@ def to_public_user(user: UserRecord) -> UserPublic:
     )
 
 
+class SqlAlchemyAuthStore:
+    """Persistent AuthStore backed by PostgreSQL/SQLite via SQLAlchemy UserRepository."""
+
+    def __init__(self, db: Session) -> None:
+        self.repo = UserRepository(db)
+
+    def count_users(self) -> int:
+        return self.repo.count_users()
+
+    def count_active_admins(self) -> int:
+        return self.repo.count_active_admins()
+
+    def get_user_by_email(self, email: str) -> UserRecord | None:
+        user = self.repo.get_user_by_email(email)
+        return _map_user(user) if user else None
+
+    def get_user_by_username(self, username: str) -> UserRecord | None:
+        user = self.repo.get_user_by_username(username)
+        return _map_user(user) if user else None
+
+    def get_user_by_id(self, user_id: str) -> UserRecord | None:
+        user = self.repo.get_user_by_id(user_id)
+        return _map_user(user) if user else None
+
+    def list_users(self) -> list[UserRecord]:
+        return [_map_user(u) for u in self.repo.list_users()]
+
+    def create_user(
+        self,
+        *,
+        email: str,
+        username: str,
+        password_hash: str,
+        role: RoleName,
+    ) -> UserRecord:
+        user = self.repo.create_user(
+            email=email,
+            username=username,
+            password_hash=password_hash,
+            role_name=role,
+        )
+        return _map_user(user)
+
+    def update_user_role(self, user_id: str, role: RoleName) -> UserRecord | None:
+        user = self.repo.update_user_role(user_id, role)
+        return _map_user(user) if user else None
+
+    def create_session(
+        self,
+        *,
+        user_id: str,
+        refresh_jti: str,
+        expires_at: datetime,
+        ip_address: str | None,
+        user_agent: str | None,
+    ) -> SessionRecord:
+        session = self.repo.create_session(
+            user_id=uuid.UUID(user_id),
+            refresh_jti=refresh_jti,
+            expires_at=expires_at,
+            ip_address=ip_address,
+            user_agent=user_agent,
+        )
+        return _map_session(session)
+
+    def get_session_by_jti(self, jti: str) -> SessionRecord | None:
+        session = self.repo.get_session_by_jti(jti)
+        return _map_session(session) if session else None
+
+    def get_session_by_id(self, session_id: str) -> SessionRecord | None:
+        session = self.repo.get_session_by_id(session_id)
+        return _map_session(session) if session else None
+
+    def list_sessions_for_user(self, user_id: str) -> list[SessionRecord]:
+        return [_map_session(s) for s in self.repo.list_sessions_for_user(uuid.UUID(user_id))]
+
+    def revoke_session(self, session_id: str) -> SessionRecord | None:
+        session = self.repo.revoke_session(session_id)
+        return _map_session(session) if session else None
+
+    def rotate_session_jti(
+        self, session_id: str, new_jti: str, expires_at: datetime
+    ) -> SessionRecord | None:
+        session = self.repo.rotate_session_jti(uuid.UUID(session_id), new_jti, expires_at)
+        return _map_session(session) if session else None
+
+
 class AuthService:
-    def __init__(self, store: AuthStore, settings: Settings) -> None:
+    def __init__(self, store: SqlAlchemyAuthStore, settings: Settings) -> None:
         self.store = store
         self.settings = settings
 
@@ -212,14 +238,12 @@ class AuthService:
             )
 
         assigned_role: RoleName = "admin" if self.store.count_users() == 0 else "analyst"
-        user = UserRecord(
-            id=str(uuid.uuid4()),
+        user = self.store.create_user(
             email=normalized_email,
             username=normalized_username,
             password_hash=hash_password(password),
             role=assigned_role,
         )
-        self.store.create_user(user)
         tokens = self._issue_tokens_and_session(
             user=user,
             ip_address=ip_address,
@@ -350,14 +374,11 @@ class AuthService:
             settings=self.settings,
         )
         self.store.create_session(
-            SessionRecord(
-                id=str(uuid.uuid4()),
-                user_id=user.id,
-                refresh_jti=refresh_jti,
-                ip_address=ip_address,
-                user_agent=user_agent[:255] if user_agent else None,
-                expires_at=refresh_exp,
-            )
+            user_id=user.id,
+            refresh_jti=refresh_jti,
+            expires_at=refresh_exp,
+            ip_address=ip_address,
+            user_agent=user_agent,
         )
         return TokenPair(
             access_token=access_token,
