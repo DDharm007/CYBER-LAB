@@ -14,6 +14,7 @@ from app.api.v1.brute_force import router as brute_force_router
 from app.api.v1.dashboard import router as dashboard_router
 from app.api.v1.file_integrity import router as file_integrity_router
 from app.api.v1.health import router as health_router
+from app.api.v1.incidents import router as incidents_router
 from app.api.v1.log_analyzer import router as log_analyzer_router
 from app.api.v1.network_scanner import router as network_scanner_router
 from app.api.v1.password_analyzer import router as password_analyzer_router
@@ -108,6 +109,7 @@ def create_app() -> FastAPI:
     app.include_router(brute_force_router, prefix="/api/v1")
     app.include_router(vuln_router, prefix="/api/v1")
     app.include_router(port_scanner_router, prefix="/api/v1")
+    app.include_router(incidents_router, prefix="/api/v1")
     return app
 
 
