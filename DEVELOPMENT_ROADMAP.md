@@ -2,7 +2,7 @@
 
 | # | Milestone | Commits | Status | Acceptance Criteria | Evidence |
 |---|---|---|---|---|---|
-| 01 | Architecture and Repository Foundation | 01–03 | IN_PROGRESS | Monorepo initialized, React/TS/Vite, FastAPI/Python 3.12, Rust Cargo workspace, Docker Compose, Nginx, CI, tests passing | Pending Commit 03 |
+| 01 | Architecture and Repository Foundation | 01–03 | DONE | Monorepo initialized, React/TS/Vite, FastAPI/Python 3.12, Rust Cargo workspace, Docker Compose, Nginx, CI, tests passing | Frontend build+test (1), Python ruff+pytest (3), Rust cargo test (7); commits 01–03 |
 | 02 | Design System and Application Shell | 04–05 | PENDING | Exact color tokens, UI component library, responsive collapsible shell, `Ctrl+K` command palette, shell tests passing | — |
 | 03 | Authentication and User Management | 06–07 | PENDING | Argon2id + JWT access/refresh, RBAC (`admin`/`analyst`/`viewer`), sessions, audit logs, protected routes, tests passing | — |
 | 04 | PostgreSQL and Data Layer | 08–09 | PENDING | SQLAlchemy 2 engine, Alembic initial migration (15 tables), PG DDL compilation test, repositories wired into auth, idempotent seed | — |

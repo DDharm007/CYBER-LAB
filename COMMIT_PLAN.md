@@ -2,9 +2,9 @@
 
 | # | Milestone | Commit Message | Status | SHA |
 |---|---|---|---|---|
-| 01 | M01 | `chore: initialize cyber lab monorepo architecture` | IN_PROGRESS | — |
-| 02 | M01 | `chore: configure frontend backend and rust workspaces` | PENDING | — |
-| 03 | M01 | `chore: add docker development environment and engineering standards` | PENDING | — |
+| 01 | M01 | `chore: initialize cyber lab monorepo architecture` | DONE | `7e29bda` |
+| 02 | M01 | `chore: configure frontend backend and rust workspaces` | DONE | `3e35bfe` |
+| 03 | M01 | `chore: add docker development environment and engineering standards` | IN_PROGRESS | — |
 | 04 | M02 | `feat(ui): implement cyber lab design system and components` | PENDING | — |
 | 05 | M02 | `feat(ui): build responsive application shell and navigation` | PENDING | — |
 | 06 | M03 | `feat(auth): implement authentication and protected routes` | PENDING | — |

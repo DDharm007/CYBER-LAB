@@ -1,0 +1,28 @@
+# Multi-stage production Dockerfile for CYBER//LAB Rust network-engine worker
+FROM rust:1.85-slim AS builder
+
+WORKDIR /build
+
+COPY backend/rust/Cargo.toml backend/rust/Cargo.lock ./
+COPY backend/rust/crates ./crates
+
+RUN cargo build --release --workspace
+
+
+FROM debian:bookworm-slim AS runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system cyberlab && useradd --system --gid cyberlab --create-home cyberlab
+
+COPY --from=builder /build/target/release/network-engine /usr/local/bin/network-engine
+
+USER cyberlab
+
+ENV RUST_ENGINE_BIND=0.0.0.0:8090
+EXPOSE 8090
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8090/health || exit 1
+
+CMD ["network-engine"]

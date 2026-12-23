@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cyberlab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cyberlab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-local-env}
+      POSTGRES_DB: ${POSTGRES_DB:-cyberlab}
+    ports:
+      - "5432:5432"
+    volumes:
+      - cyberlab_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cyberlab} -d ${POSTGRES_DB:-cyberlab}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rust-engine:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.rust
+    container_name: cyberlab-rust-engine
+    restart: unless-stopped
+    environment:
+      RUST_ENGINE_BIND: "0.0.0.0:8090"
+      RUST_INTERNAL_TOKEN: ${RUST_INTERNAL_TOKEN:-dev-internal-token}
+      RUST_LOG: info
+    expose:
+      - "8090"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8090/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  python-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberlab-python-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rust-engine:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cyberlab}:${POSTGRES_PASSWORD:-change-me-in-local-env}@postgres:5432/${POSTGRES_DB:-cyberlab}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      RUST_ENGINE_URL: http://rust-engine:8090
+      RUST_INTERNAL_TOKEN: ${RUST_INTERNAL_TOKEN:-dev-internal-token}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+      ALLOWED_SCAN_CIDRS: ${ALLOWED_SCAN_CIDRS:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.frontend
+    container_name: cyberlab-frontend
+    restart: unless-stopped
+    depends_on:
+      python-api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  cyberlab_pgdata:
+    driver: local
