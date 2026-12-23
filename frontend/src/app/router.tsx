@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
 import { AppShell } from '@/layouts/AppShell';
 import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
@@ -25,7 +26,12 @@ export const router = createBrowserRouter([
       },
       ...TOOLS.map((tool) => ({
         path: tool.route.replace(/^\//, ''),
-        element: <ToolWorkspacePlaceholder tool={tool} />,
+        element:
+          tool.id === 'network-scanner' ? (
+            <NetworkScannerPage />
+          ) : (
+            <ToolWorkspacePlaceholder tool={tool} />
+          ),
       })),
       {
         path: 'settings',

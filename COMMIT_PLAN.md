@@ -12,10 +12,10 @@
 | 08 | M04 | `feat(db): configure postgres sqlalchemy and alembic` | DONE | `30f251b` |
 | 09 | M04 | `feat(db): implement core data models and repository services` | DONE | `6977ac8` |
 | 10 | M05 | `feat(dashboard): implement live security overview` | DONE | `f0453d6` |
-| 11 | M05 | `feat(dashboard): integrate analytics activity and tool status` | IN_PROGRESS | — |
-| 12 | M06 | `feat(network): implement target validation and host discovery` | PENDING | — |
-| 13 | M06 | `feat(network): implement port and service scanning engine` | PENDING | — |
-| 14 | M06 | `feat(network): integrate scanner workspace history and reports` | PENDING | — |
+| 11 | M05 | `feat(dashboard): integrate analytics activity and tool status` | DONE | `385a536` |
+| 12 | M06 | `feat(network): implement target validation and host discovery` | DONE | `9542ad5` |
+| 13 | M06 | `feat(network): implement port and service scanning engine` | DONE | `86c5d3a` |
+| 14 | M06 | `feat(network): integrate scanner workspace history and reports` | IN_PROGRESS | — |
 | 15 | M07 | `feat(password): implement password strength analysis engine` | PENDING | — |
 | 16 | M07 | `feat(password): build advanced password analyzer interface` | PENDING | — |
 | 17 | M08 | `feat(phishing): implement URL and domain analysis` | PENDING | — |

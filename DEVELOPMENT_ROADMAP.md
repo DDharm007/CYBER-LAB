@@ -7,7 +7,7 @@
 | 03 | Authentication and User Management | 06–07 | DONE | Argon2id + JWT access/refresh, RBAC (`admin`/`analyst`/`viewer`), sessions, audit logs, protected routes, tests passing | Backend auth+RBAC+audit tests, frontend auth+protected-route tests, SettingsPage; commits 06–07 |
 | 04 | PostgreSQL and Data Layer | 08–09 | DONE | SQLAlchemy 2 engine, Alembic initial migration (15 tables), PG DDL compilation test, repositories wired into auth, idempotent seed | All 15 tables PG DDL verified, Alembic upgrade/downgrade/upgrade PASS, SQLAlchemy auth/RBAC/audit persistence PASS; commits 08–09 |
 | 05 | Security Dashboard | 10–11 | DONE | Real DB-derived metrics, severity analytics, recent scans/events, tool health status, truthful empty states | `/dashboard/overview`, `/analytics`, `/tool-status`, Recharts severity chart, 10-tool status grid; commits 10–11 |
-| 06 | Network Scanner (Tool 01) | 12–14 | PENDING | Authorized target validation, Rust/Python scanning engine, progress, history, JSON/CSV export, tests | — |
+| 06 | Network Scanner (Tool 01) | 12–14 | DONE | Authorized target validation, Rust/Python scanning engine, progress, history, JSON/CSV export, tests | Policy + Rust `network-engine` + Python fallback + real ephemeral TCP tests + UI workspace; commits 12–14 |
 | 07 | Password Analyzer (Tool 02) | 15–16 | PENDING | Entropy, length, distribution, patterns, local dictionary check, zero storage/logging, UI & tests | — |
 | 08 | Phishing Detector (Tool 03) | 17–19 | PENDING | URL/domain/homograph/email header analysis, SSRF guard, risk score, UI & tests | — |
 | 09 | Log Analyzer (Tool 04) | 20–21 | PENDING | Streaming upload/parse, format detection, failed login detection, IP extraction, timeline, export, tests | — |
