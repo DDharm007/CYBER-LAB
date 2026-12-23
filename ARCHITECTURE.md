@@ -111,3 +111,10 @@ CYBER//LAB deploys from a single monorepo using standard OCI containers (Docker 
 2. **Secret hygiene**: Passwords entered into Tool 02 (Password Analyzer) are analyzed in memory, never persisted, never logged, and never transmitted externally. Structured JSON logging redacts sensitive keys.
 3. **Authorized targets only**: Network scanners enforce explicit user confirmation and allowlisted private/authorized CIDR ranges while blocking cloud metadata addresses.
 4. **Standardized errors**: Every API error uses `{ "error": { "code", "message", "details", "request_id" } }`.
+5. **Hardened HTTP headers**: Responses enforce `Content-Security-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Cache-Control: no-store` on auth and password-analyzer endpoints, and `Content-Length` upload limits.
+
+## 7. Related Documentation
+- [API Reference](./documentation/API_REFERENCE.md)
+- [Operator Tools Guide](./documentation/TOOLS_GUIDE.md)
+- [Deployment Guide](./documentation/DEPLOYMENT.md)
+- [Security Policy](./SECURITY.md)
