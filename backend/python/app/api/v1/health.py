@@ -3,9 +3,10 @@ from datetime import UTC, datetime
 from typing import Any
 
 import httpx
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response, status
 
 from app.core.config import Settings, get_settings
+from app.database.session import check_db_connection
 
 router = APIRouter(tags=["health"])
 
@@ -36,8 +37,13 @@ async def probe_rust_engine(settings: Settings) -> dict[str, Any]:
 
 @router.get("/health")
 async def health_check(settings: Settings = Depends(get_settings)) -> dict[str, Any]:
+    db_status = check_db_connection()
     rust_status = await probe_rust_engine(settings)
-    overall = "healthy" if rust_status["status"] == "online" else "degraded"
+    overall = (
+        "healthy"
+        if db_status["status"] == "online" and rust_status["status"] == "online"
+        else "degraded"
+    )
     return {
         "status": overall,
         "service": settings.app_name,
@@ -46,16 +52,24 @@ async def health_check(settings: Settings = Depends(get_settings)) -> dict[str, 
         "python_version": platform.python_version(),
         "timestamp": datetime.now(UTC).isoformat(),
         "dependencies": {
+            "database": db_status,
             "rust_engine": rust_status,
         },
     }
 
 
 @router.get("/ready")
-async def readiness_check(settings: Settings = Depends(get_settings)) -> dict[str, Any]:
+async def readiness_check(
+    response: Response,
+    settings: Settings = Depends(get_settings),
+) -> dict[str, Any]:
+    db_status = check_db_connection()
+    if db_status["status"] != "online":
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return {
-        "status": "ready",
+        "status": "ready" if db_status["status"] == "online" else "not_ready",
         "service": settings.app_name,
         "version": settings.app_version,
+        "database": db_status,
         "timestamp": datetime.now(UTC).isoformat(),
     }

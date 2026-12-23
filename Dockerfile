@@ -24,7 +24,7 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY backend/python/app ./app
 COPY backend/python/main.py ./main.py
-COPY backend/python/alembic.ini ./alembic.ini
+COPY alembic.ini ./alembic.ini
 COPY migrations ./migrations
 
 RUN chown -R cyberlab:cyberlab /app
