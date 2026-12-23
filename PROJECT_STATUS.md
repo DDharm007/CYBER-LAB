@@ -1,16 +1,16 @@
 # CYBER//LAB — Project Status
 
-- **Current Milestone**: Milestone 13 complete (Tools 01–08 operational) — advancing to Milestone 14 (Tool 09: Python Port Scanner)
-- **Last Completed Commit**: Commit 30 (`93a9e24` — `feat(vulnerability): integrate CVE intelligence and severity analysis`); committing Commit 31 next
+- **Current Milestone**: Milestone 14 complete (Tools 01–09 operational) — advancing to Milestone 15 (Tool 10: Incident Response)
+- **Last Completed Commit**: Commit 32 (`abe5bf5` — `feat(portscan): implement configurable scanning engine`); committing Commit 33 next
 - **Branch**: `main` (local repository linked to `https://github.com/DDharm007/CYBER-LAB.git`)
 - **Deployment Target**: Container-native (Docker Compose + Nginx + FastAPI + Rust worker + PostgreSQL 16)
 
 ## Completed Features
-- **Milestones 01–12**: Foundation, design system, AppShell, Auth/RBAC/Audit, SQLAlchemy 2 + Alembic (15 tables), live Dashboard, Tools 01–07.
-- **Milestone 13 (Tool 08 — Vulnerability Assessment)**: Real CVE catalog, optional NVD API v2.0 enrichment, confidence tiers (`confirmed`/`potential`/`unverified`), remediation guidance, JSON/CSV exports, and UI workspace.
+- **Milestones 01–13**: Foundation, design system, AppShell, Auth/RBAC/Audit, SQLAlchemy 2 + Alembic (15 tables), live Dashboard, Tools 01–08.
+- **Milestone 14 (Tool 09 — Python Port Scanner)**: Bounded concurrency (`1–100`), rate delay, safe banner capture, cancellation, JSON/CSV exports, and full UI workspace.
 
 ## Outstanding Defects
 - None.
 
 ## Next Actions
-1. Milestone 14 / Commits 32–33: Implement Tool 09 (Advanced Python Port Scanner) with bounded concurrency, rate delay, cancellation, progress, and UI.
+1. Milestone 15 / Commits 34–36: Implement Tool 10 (Incident Response) lifecycle, SHA-256 evidence locker, timelines, checklists, reporting, and UI.

@@ -32,9 +32,9 @@
 | 28 | M12 | `feat(bruteforce): add thresholds alerts and analysis interface` | DONE | `5494919` |
 | 29 | M13 | `feat(vulnerability): implement asset assessment framework` | DONE | `29040f3` |
 | 30 | M13 | `feat(vulnerability): integrate CVE intelligence and severity analysis` | DONE | `93a9e24` |
-| 31 | M13 | `feat(vulnerability): add remediation recommendations and reports` | IN_PROGRESS | — |
-| 32 | M14 | `feat(portscan): implement configurable scanning engine` | PENDING | — |
-| 33 | M14 | `feat(portscan): add concurrency progress and detailed results` | PENDING | — |
+| 31 | M13 | `feat(vulnerability): add remediation recommendations and reports` | DONE | `16cdf5c` |
+| 32 | M14 | `feat(portscan): implement configurable scanning engine` | DONE | `abe5bf5` |
+| 33 | M14 | `feat(portscan): add concurrency progress and detailed results` | IN_PROGRESS | — |
 | 34 | M15 | `feat(incident): implement incident lifecycle and management` | PENDING | — |
 | 35 | M15 | `feat(incident): add evidence handling and investigation timeline` | PENDING | — |
 | 36 | M15 | `feat(incident): add remediation workflow and reporting` | PENDING | — |

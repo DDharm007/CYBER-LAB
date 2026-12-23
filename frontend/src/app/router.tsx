@@ -8,6 +8,7 @@ import { LogAnalyzerPage } from '@/features/log-analyzer/LogAnalyzerPage';
 import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
 import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
 import { PhishingDetectorPage } from '@/features/phishing-detector/PhishingDetectorPage';
+import { PortScannerPage } from '@/features/port-scanner/PortScannerPage';
 import { SiemPage } from '@/features/siem/SiemPage';
 import { VulnerabilityAssessmentPage } from '@/features/vulnerability-assessment/VulnerabilityAssessmentPage';
 import { AppShell } from '@/layouts/AppShell';
@@ -50,6 +51,8 @@ export const router = createBrowserRouter([
             <BruteForcePage />
           ) : tool.id === 'vulnerability-assessment' ? (
             <VulnerabilityAssessmentPage />
+          ) : tool.id === 'port-scanner' ? (
+            <PortScannerPage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),
