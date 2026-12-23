@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app import models as _models  # noqa: F401
 from app.api.v1.admin import router as admin_router
@@ -66,6 +67,19 @@ def create_app() -> FastAPI:
         allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
     )
 
+    def _apply_security_headers(response: Response, request_id: str, path: str) -> None:
+        response.headers["X-Request-ID"] = request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+        )
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        if path.startswith("/api/v1/auth") or path.startswith("/api/v1/tools/password-analyzer"):
+            response.headers["Cache-Control"] = "no-store"
+            response.headers["Pragma"] = "no-cache"
+
     @app.middleware("http")
     async def request_context_middleware(
         request: Request,
@@ -74,14 +88,49 @@ def create_app() -> FastAPI:
         request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
         request.state.request_id = request_id
         start = time.perf_counter()
+        path = request.url.path
+
+        raw_content_length = request.headers.get("content-length")
+        if raw_content_length is not None:
+            try:
+                content_length = int(raw_content_length)
+                if content_length < 0:
+                    raise ValueError("negative")
+            except ValueError:
+                err_resp = JSONResponse(
+                    status_code=400,
+                    content={
+                        "error": {
+                            "code": "INVALID_CONTENT_LENGTH",
+                            "message": "Invalid Content-Length header.",
+                            "request_id": request_id,
+                        }
+                    },
+                )
+                _apply_security_headers(err_resp, request_id, path)
+                return err_resp
+
+            if content_length > settings.max_upload_bytes:
+                err_resp = JSONResponse(
+                    status_code=413,
+                    content={
+                        "error": {
+                            "code": "PAYLOAD_TOO_LARGE",
+                            "message": (
+                                f"Request body exceeds maximum allowed size "
+                                f"({settings.max_upload_bytes} bytes)."
+                            ),
+                            "request_id": request_id,
+                        }
+                    },
+                )
+                _apply_security_headers(err_resp, request_id, path)
+                return err_resp
 
         response = await call_next(request)
         duration_ms = round((time.perf_counter() - start) * 1000, 2)
 
-        response.headers["X-Request-ID"] = request_id
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        _apply_security_headers(response, request_id, path)
 
         logger.info(
             "http_request",
@@ -89,7 +138,7 @@ def create_app() -> FastAPI:
                 "request_id": request_id,
                 "extra_data": {
                     "method": request.method,
-                    "path": request.url.path,
+                    "path": path,
                     "status_code": response.status_code,
                     "duration_ms": duration_ms,
                 },
