@@ -16,6 +16,7 @@ import { AppShell } from '@/layouts/AppShell';
 import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
+import { ReportsAnalyticsPage } from '@/pages/ReportsAnalyticsPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 
 export const router = createBrowserRouter([
@@ -60,6 +61,10 @@ export const router = createBrowserRouter([
             <ToolWorkspacePlaceholder tool={tool} />
           ),
       })),
+      {
+        path: 'reports',
+        element: <ReportsAnalyticsPage />,
+      },
       {
         path: 'settings',
         element: <SettingsPage />,

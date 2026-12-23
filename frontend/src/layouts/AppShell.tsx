@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ChevronLeft,
   ChevronRight,
+  FileBarChart2,
   LogOut,
   Menu,
   Search,
@@ -94,7 +95,9 @@ export function AppShell() {
   const breadcrumbLabel =
     location.pathname === '/settings'
       ? 'Settings'
-      : activeItem?.name ?? 'Workspace';
+      : location.pathname === '/reports'
+        ? 'Reports & Analytics'
+        : activeItem?.name ?? 'Workspace';
 
   const renderNavContent = (isCompact: boolean) => (
     <div className="flex flex-col h-full">
@@ -213,6 +216,22 @@ export function AppShell() {
       </nav>
 
       <div className="border-t border-edge p-2 space-y-1 shrink-0">
+        <NavLink
+          to="/reports"
+          title={isCompact ? 'Reports & Analytics' : undefined}
+          className={({ isActive }) =>
+            cn(
+              'flex items-center gap-2.5 h-8 px-2.5 rounded-sm text-xs transition-colors',
+              isActive
+                ? 'bg-elevated text-primary font-medium'
+                : 'text-secondary hover:text-primary hover:bg-elevated/50',
+              isCompact && 'justify-center px-0',
+            )
+          }
+        >
+          <FileBarChart2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {!isCompact && <span>Reports</span>}
+        </NavLink>
         <NavLink
           to="/settings"
           title={isCompact ? 'Settings' : undefined}

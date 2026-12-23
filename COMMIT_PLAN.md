@@ -40,9 +40,9 @@
 | 36 | M15 | `feat(incident): add remediation workflow and reporting` | DONE | `279a46e` |
 | 37 | M16 | `feat(integration): connect tool event pipelines` | DONE | `d30282c` |
 | 38 | M16 | `feat(integration): implement unified findings and history` | DONE | `a139c38` |
-| 39 | M16 | `feat(integration): connect security events to incident response` | IN_PROGRESS | — |
-| 40 | M17 | `feat(reports): implement export and report generation` | PENDING | — |
-| 41 | M17 | `feat(analytics): add cross-tool security visualisations` | PENDING | — |
+| 39 | M16 | `feat(integration): connect security events to incident response` | DONE | `f6abd00` |
+| 40 | M17 | `feat(reports): implement export and report generation` | DONE | `2a7f746` |
+| 41 | M17 | `feat(analytics): add cross-tool security visualisations` | IN_PROGRESS | — |
 | 42 | M18 | `polish(ui): refine all security workspaces and responsive layouts` | PENDING | — |
 | 43 | M18 | `polish(ui): add accessibility keyboard workflows and interactions` | PENDING | — |
 | 44 | M19 | `test: add comprehensive backend and frontend test coverage` | PENDING | — |

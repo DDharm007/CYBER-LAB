@@ -1,4 +1,4 @@
-import { Search, Settings } from 'lucide-react';
+import { FileBarChart2, Search, Settings } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/cn';
@@ -42,6 +42,14 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         code: tool.code,
         icon: tool.icon,
       })),
+      {
+        id: 'reports',
+        label: 'Reports & Analytics',
+        description: 'Cross-tool visualisations, unified findings, and PDF/CSV/JSON exports.',
+        route: '/reports',
+        code: 'RPT',
+        icon: FileBarChart2,
+      },
       {
         id: 'settings',
         label: 'Account & Security Settings',

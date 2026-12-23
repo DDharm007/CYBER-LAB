@@ -18,7 +18,7 @@
 | 14 | Advanced Port Scanner (Tool 09) | 32–33 | DONE | Configurable bounded concurrency, timeouts, cancellation, progress, detailed port results, exports, tests | Configurable asyncio job manager, rate delay, safe banners, cancellation, UI workspace; commits 32–33 |
 | 15 | Incident Response (Tool 10) | 34–36 | DONE | Incident lifecycle, evidence attachments, timeline, containment/remediation checklists, report generation, tests | Full INC-YYYY-NNNN lifecycle, SHA-256 evidence locker, checklists, MD/JSON reports, UI; commits 34–36 |
 | 16 | Cross-Tool Integration | 37–39 | DONE | Shared event pipeline, unified findings/history, alert-to-incident escalation, common severity model, tests | Unified SIEM ingestion, `/platform/findings` & `/activity`, one-click alert-to-incident escalation; commits 37–39 |
-| 17 | Reporting and Data Visualisation | 40–41 | PENDING | PDF/CSV/JSON report generator, cross-tool analytical charts from real DB data, filters, tests | — |
+| 17 | Reporting and Data Visualisation | 40–41 | DONE | PDF/CSV/JSON report generator, cross-tool analytical charts from real DB data, filters, tests | Pure-Python PDF 1.4/JSON/CSV/MD generator, `/reports` API, Recharts analytics UI + tests; commits 40–41 |
 | 18 | Advanced UI Polish and Accessibility | 42–43 | PENDING | Workspace refinement, responsive QA, keyboard shortcuts, ARIA/a11y checks, empty/loading/error states | — |
 | 19 | Security, Performance and Quality Assurance | 44–46 | PENDING | Full test suites, security review (RBAC, SSRF, uploads, SQLi), concurrency & query/Rust perf tuning | — |
 | 20 | Production Readiness and Release | 47–50 | PENDING | Complete docs, container deployment & CI verification, E2E validation of all 10 tools, v1.0.0 release | — |
