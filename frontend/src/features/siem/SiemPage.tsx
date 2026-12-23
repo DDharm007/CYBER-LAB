@@ -119,6 +119,23 @@ export function SiemPage() {
     },
   });
 
+  const escalateMutation = useMutation({
+    mutationFn: (id: string) =>
+      apiRequest<{ incident_id: string; incident_key: string }>(
+        `/tools/siem/alerts/${id}/escalate`,
+        { method: 'POST' },
+      ),
+    onSuccess: (res) => {
+      toast.success('Escalated to Incident', `Created ${res.incident_key}`);
+      void queryClient.invalidateQueries({ queryKey: ['siem-alerts'] });
+      void queryClient.invalidateQueries({ queryKey: ['incidents-list'] });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+    },
+    onError: (err) => {
+      toast.critical('Escalation failed', err instanceof ApiError ? err.message : undefined);
+    },
+  });
+
   const ingestMutation = useMutation({
     mutationFn: () =>
       apiRequest('/tools/siem/events', {
@@ -161,19 +178,29 @@ export function SiemPage() {
       key: 'status',
       header: 'Status',
       render: (a) => (
-        <Select
-          aria-label={`Status for ${a.title}`}
-          value={a.status}
-          onChange={(e) => updateAlertMutation.mutate({ id: a.id, status: e.target.value })}
-          options={[
-            { value: 'open', label: 'open' },
-            { value: 'acknowledged', label: 'acknowledged' },
-            { value: 'investigating', label: 'investigating' },
-            { value: 'false_positive', label: 'false_positive' },
-            { value: 'resolved', label: 'resolved' },
-          ]}
-          className="h-7 text-xs w-36"
-        />
+        <div className="flex items-center gap-2">
+          <Select
+            aria-label={`Status for ${a.title}`}
+            value={a.status}
+            onChange={(e) => updateAlertMutation.mutate({ id: a.id, status: e.target.value })}
+            options={[
+              { value: 'open', label: 'open' },
+              { value: 'acknowledged', label: 'acknowledged' },
+              { value: 'investigating', label: 'investigating' },
+              { value: 'false_positive', label: 'false_positive' },
+              { value: 'resolved', label: 'resolved' },
+            ]}
+            className="h-7 text-xs w-36"
+          />
+          <Button
+            size="sm"
+            variant="danger"
+            onClick={() => escalateMutation.mutate(a.id)}
+            loading={escalateMutation.isPending}
+          >
+            Escalate
+          </Button>
+        </div>
       ),
     },
   ];

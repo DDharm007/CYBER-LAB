@@ -59,3 +59,17 @@ def test_tools_automatically_feed_siem_correlation(
     activity = test_client.get("/api/v1/platform/activity", headers=hdr)
     assert activity.status_code == 200
     assert len(activity.json()) >= 2
+
+    # Escalate first SIEM alert straight into Incident Response
+    alert_id = alerts[0]["id"]
+    esc = test_client.post(f"/api/v1/tools/siem/alerts/{alert_id}/escalate", headers=hdr)
+    assert esc.status_code == 201
+    assert esc.json()["incident_key"].startswith("INC-")
+    assert esc.json()["alert_status"] == "investigating"
+
+    detail = test_client.get(
+        f"/api/v1/tools/incidents/{esc.json()['incident_id']}",
+        headers=hdr,
+    )
+    assert detail.status_code == 200
+    assert len(detail.json()["evidence"]) == 1

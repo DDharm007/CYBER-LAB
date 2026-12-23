@@ -1,14 +1,21 @@
+import hashlib
+import json
 import uuid
 from collections import Counter
+from datetime import UTC, datetime
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from app.api.v1.auth import get_audit_service
+from app.api.v1.incidents import DEFAULT_CONTAINMENT, DEFAULT_REMEDIATION
 from app.core.rbac import require_permission
 from app.database.session import get_db
 from app.engines.siem_correlation import CORRELATION_RULES, ingest_and_correlate
 from app.models.siem import DetectedThreat, SecurityEvent
+from app.repositories.incident_repository import IncidentRepository
 from app.schemas.siem import (
     BatchIngestRequest,
     DetectedThreatPublic,
@@ -17,6 +24,7 @@ from app.schemas.siem import (
     SiemMetricsResponse,
     ThreatStatusUpdate,
 )
+from app.services.audit_service import AuditService
 from app.services.auth_service import UserRecord
 
 router = APIRouter(prefix="/tools/siem", tags=["siem"])
@@ -172,6 +180,83 @@ def update_alert_status(
     db.commit()
     db.refresh(threat)
     return _to_public_threat(threat)
+
+
+@router.post("/alerts/{alert_id}/escalate", status_code=status.HTTP_201_CREATED)
+def escalate_alert_to_incident(
+    alert_id: str,
+    user: UserRecord = Depends(require_permission("incidents:write")),
+    db: Session = Depends(get_db),
+    audit: AuditService = Depends(get_audit_service),
+) -> dict[str, Any]:
+    try:
+        tid = uuid.UUID(alert_id)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"code": "ALERT_NOT_FOUND", "message": "Alert not found"},
+        ) from exc
+
+    threat = db.get(DetectedThreat, tid)
+    if not threat:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"code": "ALERT_NOT_FOUND", "message": "Alert not found"},
+        )
+
+    inc_repo = IncidentRepository(db)
+    incident = inc_repo.create_incident(
+        title=f"[{threat.rule_id}] {threat.title}"[:255],
+        description=threat.description,
+        severity=threat.severity,
+        category=threat.source_tool,
+        owner_id=uuid.UUID(user.id),
+    )
+    incident.containment_checklist = [dict(x) for x in DEFAULT_CONTAINMENT]
+    incident.remediation_checklist = [dict(x) for x in DEFAULT_REMEDIATION]
+    incident.timeline = [
+        {
+            "timestamp": datetime.now(UTC).isoformat(),
+            "actor": user.username,
+            "action": "escalated",
+            "detail": f"Escalated from SIEM alert {threat.rule_id} ({threat.id})",
+        }
+    ]
+    evidence_payload = json.dumps(
+        {
+            "alert_id": str(threat.id),
+            "rule_id": threat.rule_id,
+            "source_tool": threat.source_tool,
+            "source_ip": threat.source_ip,
+            "indicators": threat.indicators,
+        },
+        indent=2,
+    )
+    inc_repo.add_evidence(
+        incident_id=incident.id,
+        evidence_type="siem_alert",
+        title=f"SIEM Alert {threat.rule_id}",
+        content=evidence_payload,
+        sha256_hash=hashlib.sha256(evidence_payload.encode("utf-8")).hexdigest(),
+        added_by_id=uuid.UUID(user.id),
+    )
+    threat.status = "investigating"
+    db.commit()
+
+    audit.record(
+        action="siem.alert_escalated",
+        status="success",
+        user_id=user.id,
+        resource_type="incident",
+        resource_id=str(incident.id),
+        metadata={"alert_id": str(threat.id), "incident_key": incident.incident_key},
+    )
+    return {
+        "incident_id": str(incident.id),
+        "incident_key": incident.incident_key,
+        "alert_id": str(threat.id),
+        "alert_status": threat.status,
+    }
 
 
 @router.get("/rules")

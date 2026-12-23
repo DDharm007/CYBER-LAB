@@ -37,10 +37,10 @@
 | 33 | M14 | `feat(portscan): add concurrency progress and detailed results` | DONE | `be0b17a` |
 | 34 | M15 | `feat(incident): implement incident lifecycle and management` | DONE | `c84eaa6` |
 | 35 | M15 | `feat(incident): add evidence handling and investigation timeline` | DONE | `663eccd` |
-| 36 | M15 | `feat(incident): add remediation workflow and reporting` | IN_PROGRESS | — |
-| 37 | M16 | `feat(integration): connect tool event pipelines` | PENDING | — |
-| 38 | M16 | `feat(integration): implement unified findings and history` | PENDING | — |
-| 39 | M16 | `feat(integration): connect security events to incident response` | PENDING | — |
+| 36 | M15 | `feat(incident): add remediation workflow and reporting` | DONE | `279a46e` |
+| 37 | M16 | `feat(integration): connect tool event pipelines` | DONE | `d30282c` |
+| 38 | M16 | `feat(integration): implement unified findings and history` | DONE | `a139c38` |
+| 39 | M16 | `feat(integration): connect security events to incident response` | IN_PROGRESS | — |
 | 40 | M17 | `feat(reports): implement export and report generation` | PENDING | — |
 | 41 | M17 | `feat(analytics): add cross-tool security visualisations` | PENDING | — |
 | 42 | M18 | `polish(ui): refine all security workspaces and responsive layouts` | PENDING | — |
