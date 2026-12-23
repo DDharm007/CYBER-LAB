@@ -21,6 +21,7 @@ from app.api.v1.password_analyzer import router as password_analyzer_router
 from app.api.v1.phishing_detector import router as phishing_detector_router
 from app.api.v1.platform import router as platform_router
 from app.api.v1.port_scanner import router as port_scanner_router
+from app.api.v1.reports import router as reports_router
 from app.api.v1.siem import router as siem_router
 from app.api.v1.vulnerability_assessment import router as vuln_router
 from app.core.config import get_settings
@@ -112,6 +113,7 @@ def create_app() -> FastAPI:
     app.include_router(port_scanner_router, prefix="/api/v1")
     app.include_router(incidents_router, prefix="/api/v1")
     app.include_router(platform_router, prefix="/api/v1")
+    app.include_router(reports_router, prefix="/api/v1")
     return app
 
 
