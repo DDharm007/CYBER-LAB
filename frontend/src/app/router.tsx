@@ -4,6 +4,7 @@ import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder'
 import { BruteForcePage } from '@/features/brute-force/BruteForcePage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { FileIntegrityPage } from '@/features/file-integrity/FileIntegrityPage';
+import { IncidentResponsePage } from '@/features/incident-response/IncidentResponsePage';
 import { LogAnalyzerPage } from '@/features/log-analyzer/LogAnalyzerPage';
 import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
 import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
@@ -53,6 +54,8 @@ export const router = createBrowserRouter([
             <VulnerabilityAssessmentPage />
           ) : tool.id === 'port-scanner' ? (
             <PortScannerPage />
+          ) : tool.id === 'incident-response' ? (
+            <IncidentResponsePage />
           ) : (
             <ToolWorkspacePlaceholder tool={tool} />
           ),

@@ -34,10 +34,10 @@
 | 30 | M13 | `feat(vulnerability): integrate CVE intelligence and severity analysis` | DONE | `93a9e24` |
 | 31 | M13 | `feat(vulnerability): add remediation recommendations and reports` | DONE | `16cdf5c` |
 | 32 | M14 | `feat(portscan): implement configurable scanning engine` | DONE | `abe5bf5` |
-| 33 | M14 | `feat(portscan): add concurrency progress and detailed results` | IN_PROGRESS | — |
-| 34 | M15 | `feat(incident): implement incident lifecycle and management` | PENDING | — |
-| 35 | M15 | `feat(incident): add evidence handling and investigation timeline` | PENDING | — |
-| 36 | M15 | `feat(incident): add remediation workflow and reporting` | PENDING | — |
+| 33 | M14 | `feat(portscan): add concurrency progress and detailed results` | DONE | `be0b17a` |
+| 34 | M15 | `feat(incident): implement incident lifecycle and management` | DONE | `c84eaa6` |
+| 35 | M15 | `feat(incident): add evidence handling and investigation timeline` | DONE | `663eccd` |
+| 36 | M15 | `feat(incident): add remediation workflow and reporting` | IN_PROGRESS | — |
 | 37 | M16 | `feat(integration): connect tool event pipelines` | PENDING | — |
 | 38 | M16 | `feat(integration): implement unified findings and history` | PENDING | — |
 | 39 | M16 | `feat(integration): connect security events to incident response` | PENDING | — |
