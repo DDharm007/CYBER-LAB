@@ -1,18 +1,21 @@
+import uuid
 from collections import Counter
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.rbac import require_permission
 from app.database.session import get_db
+from app.engines.siem_correlation import CORRELATION_RULES, ingest_and_correlate
 from app.models.siem import DetectedThreat, SecurityEvent
-from app.repositories.siem_repository import SiemRepository
 from app.schemas.siem import (
     BatchIngestRequest,
+    DetectedThreatPublic,
     IngestEventRequest,
     SecurityEventPublic,
     SiemMetricsResponse,
+    ThreatStatusUpdate,
 )
 from app.services.auth_service import UserRecord
 
@@ -33,13 +36,30 @@ def _to_public_event(ev: SecurityEvent) -> SecurityEventPublic:
     )
 
 
+def _to_public_threat(t: DetectedThreat) -> DetectedThreatPublic:
+    return DetectedThreatPublic(
+        id=str(t.id),
+        source_event_id=str(t.source_event_id) if t.source_event_id else None,
+        rule_id=t.rule_id,
+        title=t.title,
+        severity=t.severity,
+        status=t.status,
+        source_tool=t.source_tool,
+        source_ip=t.source_ip,
+        description=t.description,
+        indicators=t.indicators or {},
+        created_at=t.created_at,
+    )
+
+
 @router.post("/events", response_model=SecurityEventPublic, status_code=status.HTTP_201_CREATED)
 def ingest_event(
     payload: IngestEventRequest,
     _user: UserRecord = Depends(require_permission("siem:write")),
     db: Session = Depends(get_db),
 ) -> SecurityEventPublic:
-    ev = SiemRepository(db).record_event(
+    ev, _alerts = ingest_and_correlate(
+        db,
         source_tool=payload.source_tool,
         event_type=payload.event_type,
         severity=payload.severity,
@@ -62,9 +82,10 @@ def ingest_events_batch(
     _user: UserRecord = Depends(require_permission("siem:write")),
     db: Session = Depends(get_db),
 ) -> list[SecurityEventPublic]:
-    repo = SiemRepository(db)
-    created = [
-        repo.record_event(
+    created = []
+    for item in payload.events:
+        ev, _ = ingest_and_correlate(
+            db,
             source_tool=item.source_tool,
             event_type=item.event_type,
             severity=item.severity,
@@ -74,8 +95,7 @@ def ingest_events_batch(
             payload=item.payload,
             occurred_at=item.occurred_at,
         )
-        for item in payload.events
-    ]
+        created.append(ev)
     return [_to_public_event(e) for e in created]
 
 
@@ -108,6 +128,57 @@ def list_events(
     stmt = stmt.order_by(SecurityEvent.occurred_at.desc()).limit(limit)
     rows = db.scalars(stmt).all()
     return [_to_public_event(e) for e in rows]
+
+
+@router.get("/alerts", response_model=list[DetectedThreatPublic])
+def list_alerts(
+    status_filter: str | None = Query(default=None, alias="status"),
+    severity: str | None = Query(default=None),
+    limit: int = Query(default=100, ge=1, le=500),
+    _user: UserRecord = Depends(require_permission("siem:read")),
+    db: Session = Depends(get_db),
+) -> list[DetectedThreatPublic]:
+    stmt = select(DetectedThreat)
+    if status_filter:
+        stmt = stmt.where(DetectedThreat.status == status_filter)
+    if severity:
+        stmt = stmt.where(DetectedThreat.severity == severity)
+    stmt = stmt.order_by(DetectedThreat.created_at.desc()).limit(limit)
+    return [_to_public_threat(t) for t in db.scalars(stmt).all()]
+
+
+@router.patch("/alerts/{alert_id}", response_model=DetectedThreatPublic)
+def update_alert_status(
+    alert_id: str,
+    payload: ThreatStatusUpdate,
+    _user: UserRecord = Depends(require_permission("siem:write")),
+    db: Session = Depends(get_db),
+) -> DetectedThreatPublic:
+    try:
+        tid = uuid.UUID(alert_id)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"code": "ALERT_NOT_FOUND", "message": "Alert not found"},
+        ) from exc
+
+    threat = db.get(DetectedThreat, tid)
+    if not threat:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"code": "ALERT_NOT_FOUND", "message": "Alert not found"},
+        )
+    threat.status = payload.status
+    db.commit()
+    db.refresh(threat)
+    return _to_public_threat(threat)
+
+
+@router.get("/rules")
+def list_rules(
+    _user: UserRecord = Depends(require_permission("siem:read")),
+) -> list[dict[str, str]]:
+    return CORRELATION_RULES
 
 
 @router.get("/metrics", response_model=SiemMetricsResponse)
