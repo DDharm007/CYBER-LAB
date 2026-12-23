@@ -1,23 +1,67 @@
+import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ToolWorkspacePlaceholder } from '@/components/ToolWorkspacePlaceholder';
-import { BruteForcePage } from '@/features/brute-force/BruteForcePage';
-import { DashboardPage } from '@/features/dashboard/DashboardPage';
-import { FileIntegrityPage } from '@/features/file-integrity/FileIntegrityPage';
-import { IncidentResponsePage } from '@/features/incident-response/IncidentResponsePage';
-import { LogAnalyzerPage } from '@/features/log-analyzer/LogAnalyzerPage';
-import { NetworkScannerPage } from '@/features/network-scanner/NetworkScannerPage';
-import { PasswordAnalyzerPage } from '@/features/password-analyzer/PasswordAnalyzerPage';
-import { PhishingDetectorPage } from '@/features/phishing-detector/PhishingDetectorPage';
-import { PortScannerPage } from '@/features/port-scanner/PortScannerPage';
-import { SiemPage } from '@/features/siem/SiemPage';
-import { VulnerabilityAssessmentPage } from '@/features/vulnerability-assessment/VulnerabilityAssessmentPage';
 import { AppShell } from '@/layouts/AppShell';
 import { TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
-import { ReportsAnalyticsPage } from '@/pages/ReportsAnalyticsPage';
-import { SettingsPage } from '@/pages/SettingsPage';
+
+const DashboardPage = lazy(() =>
+  import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })),
+);
+const NetworkScannerPage = lazy(() =>
+  import('@/features/network-scanner/NetworkScannerPage').then((m) => ({
+    default: m.NetworkScannerPage,
+  })),
+);
+const PasswordAnalyzerPage = lazy(() =>
+  import('@/features/password-analyzer/PasswordAnalyzerPage').then((m) => ({
+    default: m.PasswordAnalyzerPage,
+  })),
+);
+const PhishingDetectorPage = lazy(() =>
+  import('@/features/phishing-detector/PhishingDetectorPage').then((m) => ({
+    default: m.PhishingDetectorPage,
+  })),
+);
+const LogAnalyzerPage = lazy(() =>
+  import('@/features/log-analyzer/LogAnalyzerPage').then((m) => ({
+    default: m.LogAnalyzerPage,
+  })),
+);
+const FileIntegrityPage = lazy(() =>
+  import('@/features/file-integrity/FileIntegrityPage').then((m) => ({
+    default: m.FileIntegrityPage,
+  })),
+);
+const SiemPage = lazy(() =>
+  import('@/features/siem/SiemPage').then((m) => ({ default: m.SiemPage })),
+);
+const BruteForcePage = lazy(() =>
+  import('@/features/brute-force/BruteForcePage').then((m) => ({ default: m.BruteForcePage })),
+);
+const VulnerabilityAssessmentPage = lazy(() =>
+  import('@/features/vulnerability-assessment/VulnerabilityAssessmentPage').then((m) => ({
+    default: m.VulnerabilityAssessmentPage,
+  })),
+);
+const PortScannerPage = lazy(() =>
+  import('@/features/port-scanner/PortScannerPage').then((m) => ({
+    default: m.PortScannerPage,
+  })),
+);
+const IncidentResponsePage = lazy(() =>
+  import('@/features/incident-response/IncidentResponsePage').then((m) => ({
+    default: m.IncidentResponsePage,
+  })),
+);
+const ReportsAnalyticsPage = lazy(() =>
+  import('@/pages/ReportsAnalyticsPage').then((m) => ({ default: m.ReportsAnalyticsPage })),
+);
+const SettingsPage = lazy(() =>
+  import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
+);
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },

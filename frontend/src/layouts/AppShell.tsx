@@ -10,10 +10,11 @@ import {
   Shield,
   X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { CommandPalette } from '@/components/CommandPalette';
-import { Badge } from '@/components/ui';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { Badge, Skeleton } from '@/components/ui';
 import { apiRequest } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import { DASHBOARD_NAV, findToolByPath, TOOL_CATEGORIES, TOOLS } from '@/lib/tools';
@@ -369,7 +370,19 @@ export function AppShell() {
         </header>
 
         <main className="flex-1 p-4 md:p-6 max-w-[1440px] w-full mx-auto">
-          <Outlet />
+          <ErrorBoundary>
+            <Suspense
+              fallback={
+                <div className="space-y-4" aria-label="Loading workspace">
+                  <Skeleton className="h-8 w-64" />
+                  <Skeleton className="h-32 w-full" />
+                  <Skeleton className="h-48 w-full" />
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
 
