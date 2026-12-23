@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | 01 | Architecture and Repository Foundation | 01–03 | DONE | Monorepo initialized, React/TS/Vite, FastAPI/Python 3.12, Rust Cargo workspace, Docker Compose, Nginx, CI, tests passing | Frontend build+test (1), Python ruff+pytest (3), Rust cargo test (7); commits 01–03 |
 | 02 | Design System and Application Shell | 04–05 | DONE | Exact color tokens, UI component library, responsive collapsible shell, `Ctrl+K` command palette, shell tests passing | 14 UI primitives, collapsible AppShell + CommandPalette, Vitest (8 passed), build clean; commits 04–05 |
-| 03 | Authentication and User Management | 06–07 | PENDING | Argon2id + JWT access/refresh, RBAC (`admin`/`analyst`/`viewer`), sessions, audit logs, protected routes, tests passing | — |
+| 03 | Authentication and User Management | 06–07 | DONE | Argon2id + JWT access/refresh, RBAC (`admin`/`analyst`/`viewer`), sessions, audit logs, protected routes, tests passing | Backend auth+RBAC+audit tests, frontend auth+protected-route tests, SettingsPage; commits 06–07 |
 | 04 | PostgreSQL and Data Layer | 08–09 | PENDING | SQLAlchemy 2 engine, Alembic initial migration (15 tables), PG DDL compilation test, repositories wired into auth, idempotent seed | — |
 | 05 | Security Dashboard | 10–11 | PENDING | Real DB-derived metrics, severity analytics, recent scans/events, tool health status, truthful empty states | — |
 | 06 | Network Scanner (Tool 01) | 12–14 | PENDING | Authorized target validation, Rust/Python scanning engine, progress, history, JSON/CSV export, tests | — |

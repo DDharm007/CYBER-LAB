@@ -5,7 +5,7 @@ import { AppShell } from '@/layouts/AppShell';
 import { DASHBOARD_NAV, TOOLS } from '@/lib/tools';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
-import { SettingsPagePlaceholder } from '@/pages/SettingsPage';
+import { SettingsPage } from '@/pages/SettingsPage';
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -28,7 +28,7 @@ export const router = createBrowserRouter([
       })),
       {
         path: 'settings',
-        element: <SettingsPagePlaceholder />,
+        element: <SettingsPage />,
       },
     ],
   },
