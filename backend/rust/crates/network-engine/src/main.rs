@@ -30,7 +30,10 @@ fn verify_internal_token(headers: &HeaderMap) -> Result<(), (StatusCode, String)
                 .and_then(|v| v.to_str().ok())
                 .unwrap_or("");
             if supplied != expected {
-                return Err((StatusCode::UNAUTHORIZED, "Invalid internal token".to_string()));
+                return Err((
+                    StatusCode::UNAUTHORIZED,
+                    "Invalid internal token".to_string(),
+                ));
             }
         }
     }

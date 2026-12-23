@@ -44,10 +44,10 @@
 | 40 | M17 | `feat(reports): implement export and report generation` | DONE | `2a7f746` |
 | 41 | M17 | `feat(analytics): add cross-tool security visualisations` | DONE | `633385b` |
 | 42 | M18 | `polish(ui): refine all security workspaces and responsive layouts` | DONE | `1cbee0a` |
-| 43 | M18 | `polish(ui): add accessibility keyboard workflows and interactions` | IN_PROGRESS | — |
-| 44 | M19 | `test: add comprehensive backend and frontend test coverage` | PENDING | — |
-| 45 | M19 | `security: harden APIs database uploads and scanning boundaries` | PENDING | — |
-| 46 | M19 | `perf: optimise background jobs database queries and Rust engines` | PENDING | — |
+| 43 | M18 | `polish(ui): add accessibility keyboard workflows and interactions` | DONE | `603ea0d` |
+| 44 | M19 | `test: add comprehensive backend and frontend test coverage` | DONE | `8c3fec1` |
+| 45 | M19 | `security: harden APIs database uploads and scanning boundaries` | DONE | `6de040b` |
+| 46 | M19 | `perf: optimise background jobs database queries and Rust engines` | IN_PROGRESS | — |
 | 47 | M20 | `docs: complete architecture API and tool documentation` | PENDING | — |
 | 48 | M20 | `chore(deploy): configure production deployment and CI pipelines` | PENDING | — |
 | 49 | M20 | `test: complete end-to-end validation and release readiness` | PENDING | — |
