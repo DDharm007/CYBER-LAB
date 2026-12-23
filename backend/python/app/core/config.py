@@ -17,7 +17,7 @@ class Settings(BaseSettings):
 
     app_env: Literal["development", "testing", "production"] = "development"
     app_name: str = "CYBER//LAB"
-    app_version: str = "0.1.0"
+    app_version: str = "1.0.0"
     log_level: str = "INFO"
 
     database_url: str = "sqlite:///./cyberlab_dev.db"

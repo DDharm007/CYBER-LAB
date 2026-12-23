@@ -47,8 +47,8 @@
 | 43 | M18 | `polish(ui): add accessibility keyboard workflows and interactions` | DONE | `603ea0d` |
 | 44 | M19 | `test: add comprehensive backend and frontend test coverage` | DONE | `8c3fec1` |
 | 45 | M19 | `security: harden APIs database uploads and scanning boundaries` | DONE | `6de040b` |
-| 46 | M19 | `perf: optimise background jobs database queries and Rust engines` | IN_PROGRESS | — |
-| 47 | M20 | `docs: complete architecture API and tool documentation` | PENDING | — |
-| 48 | M20 | `chore(deploy): configure production deployment and CI pipelines` | PENDING | — |
-| 49 | M20 | `test: complete end-to-end validation and release readiness` | PENDING | — |
-| 50 | M20 | `release: publish CYBER LAB v1.0.0` | PENDING | — |
+| 46 | M19 | `perf: optimise background jobs database queries and Rust engines` | DONE | `081dbca` |
+| 47 | M20 | `docs: complete architecture API and tool documentation` | DONE | `d1aca06` |
+| 48 | M20 | `chore(deploy): configure production deployment and CI pipelines` | DONE | `f2c7ef1` |
+| 49 | M20 | `test: complete end-to-end validation and release readiness` | DONE | `853f389` |
+| 50 | M20 | `release: publish CYBER LAB v1.0.0` | DONE | `v1.0.0` |

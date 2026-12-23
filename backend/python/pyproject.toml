@@ -1,6 +1,6 @@
 [project]
 name = "cyber-lab-api"
-version = "0.1.0"
+version = "1.0.0"
 description = "CYBER//LAB defensive cybersecurity intelligence platform API"
 requires-python = ">=3.12"
 

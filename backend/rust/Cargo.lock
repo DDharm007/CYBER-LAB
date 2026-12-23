@@ -356,7 +356,7 @@ dependencies = [
 
 [[package]]
 name = "network-engine"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "axum",
  "http-body-util",
@@ -545,7 +545,7 @@ dependencies = [
 
 [[package]]
 name = "shared-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "hex",
  "ipnet",
